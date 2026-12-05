@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سياسة الخصوصية — Privacy Policy | RxEgypt</title>
+    <meta
+      name="description"
+      content="سياسة الخصوصية الكاملة لمنصة RxEgypt (com.rxegypt.app): التخزين المحلي IndexedDB/Dexie، قانون حماية البيانات المصري 151/2020، Google Drive appDataFolder، أذونات الميكروفون والكاميرا، وحذف البيانات."
+    />
+    <link rel="icon" type="image/jpeg" href="./assets/app_icon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./assets/app_icon.jpg" alt="شعار RxEgypt" width="40" height="40" />
+          <div class="brand-meta">
+            <span class="brand-wordmark" dir="ltr">Rx<span>Egypt</span></span>
+            <span class="brand-sub">سياسة الخصوصية وحماية البيانات</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+          <a href="./index.html">الرئيسية</a>
+          <a href="./privacy.html" class="active">سياسة الخصوصية</a>
+          <a href="./terms.html">الشروط والأحكام</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-outline" href="./index.html">العودة للموقع</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="doc-wrap">
+      <div class="container">
+        <!-- Arabic Privacy Policy -->
+        <article class="doc-card">
+          <h1>سياسة الخصوصية لتطبيق ومنصة RxEgypt (<span dir="ltr">com.rxegypt.app</span>)</h1>
+          <p>آخر تحديث: ديسمبر 2026</p>
+
+          <div class="notice-box">
+            <strong>المسؤول عن معالجة البيانات (Data Controller): د. محمد سعيد صالح</strong> — للتواصل:{' '}
+            <a href="mailto:boody9726@gmail.com" dir="ltr">boody9726@gmail.com</a>.<br />
+            نلتزم في RxEgypt بحماية خصوصية الصيادلة والأطباء وبيانات الصيدليات بالكامل وفق{' '}
+            <strong>قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020</strong> ومتطلبات Google Play وGoogle API Services User Data Policy.
+          </div>
+
+          <h2>1. التخزين المحلي أولاً وخصوصية سجل المرضى (IndexedDB / Dexie)</h2>
+          <p>
+            يعمل RxEgypt بنظام أوفلاين-أولاً؛ حيث تُحفظ بيانات المخزون، الفواتير، المشتريات، حسابات الآجل، الورديات،
+            وملف العيادة والروشتات الرقمية (<code>rx_history</code>، <code>rx_templates</code>،
+            <code>doctor_profile</code>) محلياً على جهازك فقط داخل <code>IndexedDB (Dexie)</code>. نؤكد صراحةً أن سجل
+            الروشتات وبيانات المرضى لا يُرسل أبداً إلى محركات الذكاء الاصطناعي السحابية أو أي أطراف إعلانية.
+          </p>
+
+          <h2>2. المزامنة السحابية الاختيارية (Supabase)</h2>
+          <p>
+            عند اختيارك تسجيل الدخول بحساب Google، قد تتم مزامنة بيانات تشغيل الصيدلية اختيارياً بين جهاز الكمبيوتر
+            (Windows Desktop) وهاتفك (Android) عبر منصة <strong>Supabase</strong> مع عزل صارم لكل حساب بواسطة سياسات
+            أمان الصفوف <code>Row Level Security (RLS)</code>.
+          </p>
+
+          <h2>3. صلاحية النسخ الاحتياطي الخاص على Google Drive (<span dir="ltr">appDataFolder</span>)</h2>
+          <ul>
+            <li>
+              عند تفعيل النسخ الاحتياطي عبر Google Drive، يطلب التطبيق حصراً النطاق المحدود
+              <code>https://www.googleapis.com/auth/drive.appdata</code>.
+            </li>
+            <li>
+              يتيح هذا النطاق للتطبيق إنشاء وقراءة ملفات النسخ الاحتياطي الخاصة بـ RxEgypt فقط داخل مجلد التطبيق المخفي
+              <code>appDataFolder</code>، ولا يمنحه أي وصول إلى ملفاتك أو صورك أو مستنداتك الشخصية في Google Drive.
+            </li>
+            <li>
+              يخضع تعامل RxEgypt مع البيانات المستلمة من Google APIs التزاماً تاماً لسياسة
+              <strong>Google API Services User Data Policy</strong> بما في ذلك متطلبات الاستخدام المحدود
+              (<code>Limited Use</code>).
+            </li>
+          </ul>
+
+          <h2>4. أذونات الميكروفون (<code>RECORD_AUDIO</code>) والكاميرا (<code>CAMERA</code>)</h2>
+          <ul>
+            <li>
+              <strong>الميكروفون (<span dir="ltr">RECORD_AUDIO</span>):</strong> يُستخدم حصراً عند ضغطك على زر البحث
+              الصوتي بأسماء الأدوية أو الإدخال الصوتي في المحادثة الإكلينيكية لتحويل الصوت إلى نص فوري، ولا يتم تسجيل أي
+              مقاطع صوتية أو تخزينها على خوادمنا أو تشغيل الميكروفون في الخلفية.
+            </li>
+            <li>
+              <strong>الكاميرا (<span dir="ltr">CAMERA</span>):</strong> تُستخدم فقط عند رغبتك في مسح الباركود (<span dir="ltr">GS1 DataMatrix / EAN-13</span>) أو تصوير ورقة روشتة لقراءتها.
+            </li>
+          </ul>
+
+          <h2>5. معالجة استفسارات الذكاء الاصطناعي وقارئ الروشتات الاختيارية (AI Chat &amp; OCR)</h2>
+          <p>
+            لا يقوم RxEgypt ببيع أو تأجير أو المتاجرة بأي بيانات صحية أو شخصية أو تجارية لجهات تسويقية أو إعلانية. وعند
+            استخدامك الاختياري لمساعد الذكاء الاصطناعي (AI Chat) أو قراءة الروشتات (OCR)، يُرسل الاستعلام الطبي مجرّداً
+            تماماً من أي بيانات تعريفية للمرضى (بدون أسماء، هواتف، أو رقم قومي) عبر اتصال مشفر إلى{' '}
+            <strong>Supabase Edge Functions</strong> التي تستعين بمزودات <strong>Groq / Gemini / Cloudflare</strong> لتوليد
+            المعلومات الدوائية الإرشادية فقط، ولا تُستخدم هذه الاستفسارات لتدريب أي نماذج عامة.
+          </p>
+
+          <h2>6. طلب حذف الحساب والبيانات (Account &amp; Data Deletion)</h2>
+          <p>
+            يمكنك حذف حسابك السحابي وكافة البيانات المتزامنة في أي وقت من داخل التطبيق عبر:
+            <strong>الحساب &larr; حذف الحساب السحابي نهائياً</strong>، أو بإرسال طلب رسمي إلى البريد الإلكتروني
+            <a href="mailto:boody9726@gmail.com" dir="ltr">boody9726@gmail.com</a> أو عبر واتساب
+            <a href="https://wa.me/201213009932" dir="ltr">01213009932</a>. تُنفّذ طلبات الحذف التحققي خلال 72 ساعة
+            كحد أقصى.
+          </p>
+        </article>
+
+        <!-- English Privacy Policy -->
+        <article class="doc-card en-block">
+          <h1>RxEgypt Privacy Policy (<code>com.rxegypt.app</code>)</h1>
+          <p>Last updated: December 2026</p>
+
+          <div class="notice-box">
+            <strong>Data Controller: Dr. Mohamed Said Saleh</strong> (Contact:{' '}
+            <a href="mailto:boody9726@gmail.com">boody9726@gmail.com</a>).<br />
+            RxEgypt is committed to protecting pharmacist, physician, pharmacy, and patient privacy in alignment with
+            Egyptian Personal Data Protection Law No. 151/2020, Google Play Health App requirements, and the Google API
+            Services User Data Policy. Optional AI Chat and OCR queries (stripped of all patient-identifying data) are
+            processed over HTTPS via Supabase Edge Functions using Groq, Google Gemini, and Cloudflare models strictly
+            for reference assistance without model training.
+          </div>
+
+          <h2>1. Local Offline-First Storage &amp; Patient Privacy (IndexedDB / Dexie)</h2>
+          <p>
+            RxEgypt operates offline-first. Pharmacy inventory, POS invoices, customer ledgers, shift reports, clinic
+            headers, and local prescription history (<code>rx_history</code>) are stored strictly on your device inside
+            <code>IndexedDB (Dexie)</code>. Patient and prescription records are NEVER sent to external AI endpoints or
+            third-party advertisers.
+          </p>
+
+          <h2>2. Optional Multi-Device Cloud Sync (Supabase)</h2>
+          <p>
+            If you choose to sign in with Google OAuth, optional cross-device sync between Windows Desktop and Android
+            uses Supabase protected by strict per-account Row Level Security (<code>RLS</code>) isolation.
+          </p>
+
+          <h2>3. Google Drive Private App Data Backup (<code>appDataFolder</code>)</h2>
+          <ul>
+            <li>
+              Optional Google Drive backup requests only the restricted
+              <code>https://www.googleapis.com/auth/drive.appdata</code> scope.
+            </li>
+            <li>
+              RxEgypt can only create, read, and restore its own hidden backup files inside
+              <code>appDataFolder</code> and has zero access to any personal Drive files or folders.
+            </li>
+            <li>
+              RxEgypt's use and transfer of information received from Google APIs strictly adhere to the
+              <strong>Google API Services User Data Policy</strong>, including the <strong>Limited Use</strong>
+              requirements.
+            </li>
+          </ul>
+
+          <h2>4. Microphone (<code>RECORD_AUDIO</code>) &amp; Camera Permissions</h2>
+          <ul>
+            <li>
+              <strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Activated strictly on user tap for Arabic/English
+              voice-to-text drug search inside the Search bar and Digital Rx Maker. Audio is never recorded or stored on
+              any server and is never captured in the background.
+            </li>
+            <li>
+              <strong>Camera (<code>CAMERA</code>):</strong> Used strictly on user request for barcode scanning
+              (<code>GS1 DataMatrix / EAN-13</code>) and prescription OCR capture.
+            </li>
+          </ul>
+
+          <h2>5. Account &amp; Data Deletion</h2>
+          <p>
+            You may permanently delete your cloud account and all synced records inside RxEgypt via
+            <strong>Account &rarr; Delete Cloud Account</strong>, or by contacting
+            <a href="mailto:boody9726@gmail.com">boody9726@gmail.com</a> or WhatsApp
+            <a href="https://wa.me/201213009932">+20 121 300 9932 (01213009932)</a>. All verified deletion requests
+            are completed within 72 hours.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-row">
+          <div>© 2026 RxEgypt — تطوير د. محمد سعيد صالح (Dr. Mohamed Said Saleh).</div>
+          <nav class="footer-links" aria-label="روابط سريعة">
+            <a href="./index.html">الرئيسية</a>
+            <a href="./terms.html">شروط الاستخدام (Terms)</a>
+            <a href="mailto:boody9726@gmail.com" dir="ltr">boody9726@gmail.com</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

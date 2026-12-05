@@ -1,0 +1,1788 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RxEgypt — المنصة الطبية المجانية بالذكاء الاصطناعي للصيدلي والطبيب</title>
+    <meta
+      name="description"
+      content="RxEgypt منصة طبية وإكلينيكية مجانية 100% على Android وWindows Desktop: مساعد ذكاء اصطناعي بمصادر openFDA وNCBI PubMed الإرشادية، معظم الأدوية المصرية أوفلاين، +600 مونوجراف إكلينيكي بمصادر DailyMed وBNF/SmPC (للاستخدام الإرشادي)، صانع الروشتة الرقمية، وإدارة الصيدلية."
+    />
+    <meta property="og:title" content="RxEgypt — المنصة الطبية المجانية للصيدلي والطبيب" />
+    <meta
+      property="og:description"
+      content="معظم الأدوية المصرية أوفلاين، +600 مونوجراف بمصادر DailyMed وBNF/SmPC (للاستخدام الإرشادي)، فاحص التداخلات DDI، حاسبة Bedside Schwartz، صانع الروشتة الرقمية، ومساعد AI سريري مجاني."
+    />
+    <meta property="og:image" content="./assets/app_icon.jpg" />
+    <meta name="theme-color" content="#0B63CE" />
+    <link rel="icon" type="image/jpeg" href="./assets/app_icon.jpg" />
+    <link rel="apple-touch-icon" href="./assets/app_icon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- ============================================================
+         APPLE-STYLE FROSTED GLASS HEADER
+         ============================================================ -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#heroSection">
+          <img src="./assets/app_icon.jpg" alt="شعار RxEgypt" width="40" height="40" />
+          <div class="brand-meta">
+            <span class="brand-wordmark" dir="ltr">Rx<span>Egypt</span></span>
+            <span class="brand-sub">مجاني 100% · للصيدلي والطبيب</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+          <a href="#simulator">استعراض تفاعلي</a>
+          <a href="#bento">كل الأدوات</a>
+          <a href="#roles">الأوضاع الثلاثة</a>
+          <a href="#platforms">الموبايل والكمبيوتر</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://drsalehai.github.io/rxegypt-app/"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" x2="21" y1="14" y2="3" />
+            </svg>
+            <span>افتح المنصة أونلاين</span>
+          </a>
+          <button type="button" class="btn btn-outline btn-sm" data-open-download>
+            <span>تحميل APK/EXE</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuToggle"
+            aria-label="فتح قائمة التنقل"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="3" x2="21" y1="6" y2="6" />
+              <line x1="3" x2="21" y1="12" y2="12" />
+              <line x1="3" x2="21" y1="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <div class="container mobile-drawer-links">
+          <a href="#simulator">استعراض تفاعلي</a>
+          <a href="#bento">كل الأدوات (9 مجموعات)</a>
+          <a href="#roles">الأوضاع الثلاثة</a>
+          <a href="#platforms">الموبايل والكمبيوتر</a>
+          <a href="#security">الشفافية والخصوصية</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================================================
+           HERO: APPLE KEYNOTE + 3D INTERACTIVE DUAL-DEVICE STAGE
+           ============================================================ -->
+      <section class="keynote-hero" id="heroSection">
+        <div class="container keynote-hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker anim-stagger-1">
+              <span class="hero-kicker-free">مجاني 100%</span>
+              <span>إصدار v4.3.0 · Android + Windows Desktop</span>
+            </div>
+
+            <h1 class="hero-title anim-stagger-2">
+              منصة <span>RxEgypt</span> الطبية المتكاملة:<br />
+              ذكاء إكلينيكي مجاني، دليل أدوية أوفلاين، وصيدلية وعيادة في جيبك.
+            </h1>
+
+            <p class="hero-desc anim-stagger-3">
+              أول بيئة عمل عربية طبية تجمع <strong>معظم الأدوية المصرية</strong> أوفلاين بأسعارها الاسترشادية، و
+              <strong>+600 مونوجراف إكلينيكي</strong> (مصدر مرجعي: DailyMed وBNF/SmPC — للاستخدام الإرشادي)، مع مساعد ذكاء اصطناعي مجاني يعرض روابط
+              <strong>openFDA</strong> و<strong>NCBI PubMed</strong> — بدون أي اشتراكات أو كروت بنكية.
+            </p>
+
+            <div class="hero-cta-row anim-stagger-3">
+              <a
+                class="btn btn-primary"
+                href="https://drsalehai.github.io/rxegypt-app/"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" x2="21" y1="14" y2="3" />
+                </svg>
+                <span>افتح منصة RxEgypt أونلاين</span>
+              </a>
+
+              <button type="button" class="btn btn-outline" data-open-download>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                <span>تحميل APK / EXE</span>
+              </button>
+
+              <a class="btn btn-outline" href="#simulator">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                <span>جرّب الأدوات تفاعلياً</span>
+              </a>
+
+              <a class="btn btn-whatsapp" href="https://wa.me/201213009932" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span class="mono" dir="ltr">01213009932</span>
+              </a>
+            </div>
+
+            <div class="hero-proof-strip anim-stagger-4">
+              <span class="proof-chip">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>فصل دائم لجرعات الكبار عن الأطفال</span>
+              </span>
+              <span class="proof-chip">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>بيانات المرضى محلياً 100%</span>
+              </span>
+            </div>
+
+            <div class="hero-metrics-bar anim-stagger-4">
+              <div class="hero-metric-box">
+                <div class="hero-metric-val">+600</div>
+                <div class="hero-metric-lbl">مونوجراف إكلينيكي (582 FDA · 12 BNF)</div>
+              </div>
+              <div class="hero-metric-box">
+                <div class="hero-metric-val">20 ثانية</div>
+                <div class="hero-metric-lbl">روشتة رقمية كاملة بالوزن والـ DDI</div>
+              </div>
+              <div class="hero-metric-box">
+                <div class="hero-metric-val">100%</div>
+                <div class="hero-metric-lbl">أوفلاين أولاً + مجاني بالكامل</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Perspective Dual-Device Keynote Stage -->
+          <div class="keynote-stage-card anim-stagger-3" id="keynoteDeviceStage">
+            <div class="stage-header-bar">
+              <div class="platform-switcher" role="tablist" aria-label="التبديل بين الموبايل والكمبيوتر">
+                <button
+                  type="button"
+                  class="platform-switch-btn active"
+                  data-platform="android"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                    <line x1="12" x2="12.01" y1="18" y2="18" />
+                  </svg>
+                  <span>موبايل Android</span>
+                </button>
+                <button
+                  type="button"
+                  class="platform-switch-btn"
+                  data-platform="windows"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                    <line x1="8" x2="16" y1="21" y2="21" />
+                    <line x1="12" x2="12" y1="17" y2="21" />
+                  </svg>
+                  <span>كمبيوتر Windows</span>
+                </button>
+              </div>
+
+              <button type="button" class="stage-zoom-pill" id="heroStageZoomBtn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" x2="14" y1="3" y2="10" />
+                  <line x1="3" x2="10" y1="21" y2="14" />
+                </svg>
+                <span>تكبير الشاشة</span>
+              </button>
+            </div>
+
+            <div class="stage-shot-pills" id="heroShotPills" aria-label="اختر شاشة حقيقية من التطبيق"></div>
+
+            <div
+              class="device-3d-viewport"
+              id="device3dViewport"
+              role="button"
+              tabindex="0"
+              aria-label="معاينة تفاعلية لشاشة التطبيق — اضغط للتكبير الكامل"
+            >
+              <div class="device-3d-frame" id="device3dFrame">
+                <div class="device-shell-mobile" id="deviceShell">
+                  <div class="desktop-chrome-dots" id="desktopChromeDots" style="display: none" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <img
+                    id="heroDeviceImg"
+                    src="./assets/screenshots/mobile_ai_chat.png"
+                    alt="لقطة حقيقية من تطبيق RxEgypt"
+                    width="390"
+                    height="844"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="device-3d-caption-bar">
+              <span class="device-caption-text" id="heroDeviceCaption">
+                المساعد الإكلينيكي الذكي AI مع توثيق openFDA وNCBI PubMed
+              </span>
+              <span class="mono" style="font-size: 11.5px; color: var(--text-light)" id="heroDeviceCounter">
+                1 / 11 لقطة حقيقية
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           LIVE 4-TOOL INTERACTIVE SIMULATOR STRIP (ZERO BACKEND)
+           ============================================================ -->
+      <section class="section section-soft" id="simulator">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">LIVE INTERACTIVE SANDBOX // ZERO LOGIN</span>
+            <h2 class="section-title">جرّب 4 أدوات إكلينيكية حية الآن قبل التحميل</h2>
+            <p class="section-subtitle">
+              انقر وجرّب محاكاة البحث الصوتي بالأخطاء الإملائية، تبديل الأوضاع الثلاثة، فاحص التداخلات (DDI)، وحاسبة
+              كلى الأطفال Bedside Schwartz مباشرةً من المتصفح.
+            </p>
+          </div>
+
+          <div class="sim-shell reveal" id="roles">
+            <div class="sim-tabs" role="tablist" aria-label="محاكي الأدوات التفاعلية">
+              <button type="button" class="sim-tab-btn active" data-sim-tab="voice" role="tab" aria-selected="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" x2="12" y1="19" y2="23" />
+                  <line x1="8" x2="16" y1="23" y2="23" />
+                </svg>
+                <span>1. البحث الصوتي والتقريب</span>
+              </button>
+
+              <button type="button" class="sim-tab-btn" data-sim-tab="roles" role="tab" aria-selected="false">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span>2. الأوضاع الثلاثة</span>
+              </button>
+
+              <button type="button" class="sim-tab-btn" data-sim-tab="ddi" role="tab" aria-selected="false">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" x2="12" y1="9" y2="13" />
+                  <line x1="12" x2="12.01" y1="17" y2="17" />
+                </svg>
+                <span>3. فاحص التداخلات DDI</span>
+              </button>
+
+              <button type="button" class="sim-tab-btn" data-sim-tab="schwartz" role="tab" aria-selected="false">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+                <span>4. حاسبة Bedside Schwartz</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Voice Search Simulator -->
+            <div class="sim-panel active" id="sim-panel-voice" role="tabpanel">
+              <div class="sim-split">
+                <div class="sim-card">
+                  <div>
+                    <h3 style="font-size: 18px; font-weight: 900">انطق بالعربي المصري أو الإنجليزي (ar-EG)</h3>
+                    <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px">
+                      اختر مثالاً صوتياً لمشاهدة تحويل الصوت وتقريب الحروف في الاسم التجاري والمادة الفعالة مع الأسعار
+                      المحدثة:
+                    </p>
+                  </div>
+
+                  <div class="sim-voice-pills" id="voiceSamplePills">
+                    <button type="button" class="voice-sample-btn active" data-voice-key="augmentin">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      </svg>
+                      <span>"أوجمنتين"</span>
+                    </button>
+                    <button type="button" class="voice-sample-btn" data-voice-key="paracetamol">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      </svg>
+                      <span>"باراسيتامول"</span>
+                    </button>
+                    <button type="button" class="voice-sample-btn" data-voice-key="concor">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      </svg>
+                      <span>"كونكور"</span>
+                    </button>
+                    <button type="button" class="voice-sample-btn" data-voice-key="panadol">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      </svg>
+                      <span>"بانادول إكسترا"</span>
+                    </button>
+                  </div>
+
+                  <div class="voice-status-bar">
+                    <div class="sim-voice-waveform" id="simVoiceWaveform" aria-hidden="true">
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                    </div>
+                    <span style="font-size: 13px; font-weight: 700; color: var(--primary)" id="simVoiceStatus">
+                      نتائج مطابقة الصوت لـ: "أوجمنتين" -> Augmentin (تمييز تلقائي للحروف)
+                    </span>
+                  </div>
+
+                  <div class="sim-drug-results" id="simVoiceResults"></div>
+                </div>
+
+                <div class="sim-preview-frame">
+                  <img
+                    src="./assets/screenshots/mobile_voice_search.png"
+                    alt="لقطة البحث الصوتي وتمييز الحروف بالأزرق الطبي داخل RxEgypt"
+                    width="390"
+                    height="844"
+                    data-open-lightbox="1"
+                  />
+                  <span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted)">
+                    لقطة حقيقية — اضغط للتكبير الكامل
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Interactive 3-Role Switcher -->
+            <div class="sim-panel" id="sim-panel-roles" role="tabpanel">
+              <div class="sim-split">
+                <div class="sim-card">
+                  <div class="role-tabs-strip" role="tablist" aria-label="اختر دورك المهني">
+                    <button type="button" class="role-tab active" data-role-key="community" aria-selected="true">
+                      صيدلي مجتمعي
+                    </button>
+                    <button type="button" class="role-tab" data-role-key="clinical" aria-selected="false">
+                      صيدلي إكلينيكي
+                    </button>
+                    <button type="button" class="role-tab" data-role-key="doctor" aria-selected="false">
+                      طبيب
+                    </button>
+                  </div>
+
+                  <div>
+                    <h3 style="font-size: 19px; font-weight: 900" id="roleTitle"></h3>
+                    <p style="font-size: 13.8px; color: var(--text-muted); margin-top: 4px" id="roleDesc"></p>
+                  </div>
+
+                  <div>
+                    <div style="font-size: 12px; font-weight: 800; color: var(--text-light); margin-bottom: 6px">
+                      التبويبات الـ 5 الظاهرة في هذا الوضع:
+                    </div>
+                    <div class="five-tabs-row" id="roleFiveTabs"></div>
+                  </div>
+
+                  <ul class="role-benefits-list" id="roleBenefits"></ul>
+
+                  <div class="role-proof-note" id="roleProofNote">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    <span id="roleProofText"></span>
+                  </div>
+                </div>
+
+                <div class="sim-preview-frame">
+                  <img
+                    id="rolePreviewImg"
+                    src="./assets/screenshots/mobile_pos.png"
+                    alt="شاشة الوضع المختار في RxEgypt"
+                    width="390"
+                    height="844"
+                  />
+                  <span
+                    style="font-size: 12.5px; font-weight: 700; color: var(--text-muted)"
+                    id="rolePreviewCaption"
+                  >
+                    شاشة الصيدلي المجتمعي — الكاشير POS والباركود وفواتير الصرف
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Interactive DDI Safety Preview -->
+            <div class="sim-panel" id="sim-panel-ddi" role="tabpanel">
+              <div class="sim-split">
+                <div class="sim-card">
+                  <div>
+                    <h3 style="font-size: 18px; font-weight: 900">فاحص التداخلات الدوائية التفاعلي (DDI Engine)</h3>
+                    <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px">
+                      انقر لإضافة أو إزالة الأدوية لرؤية تنبيهات الأمان الدوائي الفعلية المدمجة داخل التطبيق أوفلاين:
+                    </p>
+                  </div>
+
+                  <div class="ddi-chips-row" id="ddiToggleChips">
+                    <button type="button" class="ddi-toggle-chip active" data-ddi-drug="aspirin">
+                      Aspirin 100mg
+                    </button>
+                    <button type="button" class="ddi-toggle-chip active" data-ddi-drug="clopidogrel">
+                      Clopidogrel 75mg
+                    </button>
+                    <button type="button" class="ddi-toggle-chip" data-ddi-drug="omeprazole">
+                      Omeprazole 20mg
+                    </button>
+                    <button type="button" class="ddi-toggle-chip" data-ddi-drug="warfarin">
+                      Warfarin 5mg
+                    </button>
+                  </div>
+
+                  <div id="ddiOutputContainer"></div>
+                </div>
+
+                <div class="sim-preview-frame">
+                  <img
+                    src="./assets/screenshots/mobile_ddi_alert.png"
+                    alt="لقطة فاحص التداخلات الدوائية متعدد الأدوية في RxEgypt"
+                    width="390"
+                    height="844"
+                    data-open-lightbox="3"
+                  />
+                  <span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted)">
+                    لقطة فاحص DDI الحقيقي — اضغط للتكبير
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Bedside Schwartz Pediatric eGFR Mini-Calc -->
+            <div class="sim-panel" id="sim-panel-schwartz" role="tabpanel">
+              <div class="sim-split">
+                <div class="sim-card">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+                    <div>
+                      <h3 style="font-size: 18px; font-weight: 900">Revised Bedside Schwartz (2009) — للأطفال (&lt; 18 سنة)</h3>
+                      <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px">
+                        المعادلة المعتمدة IDMS: <span class="mono" dir="ltr">eGFR = (0.413 × Height cm) / SCr</span>
+                      </p>
+                    </div>
+                    <div class="unit-toggle-group" role="group" aria-label="وحدة الكرياتينين">
+                      <button type="button" class="unit-btn active" data-scr-unit="mg/dL">mg/dL</button>
+                      <button type="button" class="unit-btn" data-scr-unit="umol/L">µmol/L</button>
+                    </div>
+                  </div>
+
+                  <div class="schwartz-controls">
+                    <div class="schwartz-field">
+                      <div class="schwartz-label-row">
+                        <label for="schwartzHeightSlider">طول الطفل (Height cm):</label>
+                        <span class="mono" style="color: var(--primary)" id="schwartzHeightVal">115 cm</span>
+                      </div>
+                      <input
+                        id="schwartzHeightSlider"
+                        class="schwartz-slider"
+                        type="range"
+                        min="50"
+                        max="180"
+                        step="1"
+                        value="115"
+                      />
+                    </div>
+
+                    <div class="schwartz-field">
+                      <div class="schwartz-label-row">
+                        <label for="schwartzScrSlider">كرياتينين المصل (SCr):</label>
+                        <span class="mono" style="color: var(--primary)" id="schwartzScrVal">0.6 mg/dL</span>
+                      </div>
+                      <input
+                        id="schwartzScrSlider"
+                        class="schwartz-slider"
+                        type="range"
+                        min="0.2"
+                        max="3.5"
+                        step="0.1"
+                        value="0.6"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="egfr-result-card">
+                    <div class="egfr-top">
+                      <div>
+                        <div style="font-size: 12px; font-weight: 700; color: var(--text-muted)">
+                          الترشيح الكبيبي المقدّر (eGFR):
+                        </div>
+                        <div class="egfr-readout">
+                          <span id="schwartzEgfrNum">79.2</span>
+                          <span style="font-size: 13px; color: var(--text-muted)">mL/min/1.73m²</span>
+                        </div>
+                      </div>
+                      <span class="kdigo-pill kdigo-g2" id="schwartzKdigoBadge">G2 — 60–89 (Mildly Decreased)</span>
+                    </div>
+                    <div style="font-size: 12.5px; font-weight: 600; color: var(--text-muted)">
+                      قاعدة ثابتة في RxEgypt: حاسبة كلى الأطفال مفصولة بالكامل عن حاسبة Cockcroft-Gault للكبار، وتنطبق
+                      للأطفال 1–17 سنة عند ثبات وظائف الكلى.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sim-preview-frame">
+                  <img
+                    src="./assets/screenshots/mobile_calculators.png"
+                    alt="حاسبات الجرعات والكلى في RxEgypt"
+                    width="390"
+                    height="844"
+                    data-open-lightbox="5"
+                  />
+                  <span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted)">
+                    لقطة قسم الأطفال والحاسبات — اضغط للتكبير
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           APPLE-STYLE BENTO GRID — ALL 9 REAL TOOL SUITES
+           ============================================================ -->
+      <section class="section" id="bento">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">ALL 9 MODULES VERIFIED IN CODEBASE</span>
+            <h2 class="section-title">كل ما يحتاجه الصيدلي والطبيب في 9 منظومات متكاملة</h2>
+            <p class="section-subtitle">
+              تم جرد جميع الأدوات المنفّذة فعلياً داخل الكود المصدري — اضغط «استعرض اللقطة» على أي بطاقة لمشاهدة
+              واجهتها الحقيقية مكبّرة.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Bento 1 -->
+            <article class="bento-card span-7 reveal">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="bento-head">
+                  <div class="bento-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z" />
+                    </svg>
+                  </div>
+                  <span class="bento-tag">AI · ZERO HALLUCINATION · FREE</span>
+                </div>
+                <h3 class="bento-title">1. مساعد الذكاء الإكلينيكي (rx-clinical-chat)</h3>
+                <p class="bento-desc">
+                  يعمل بوضع «الكل (شامل)» افتراضياً مع ترجمة الاستعلام العربي للبحث الموثق في <strong>openFDA</strong> و
+                  <strong>NCBI PubMed</strong> وصمود تلقائي عبر 3 محركات مجانية (Gemini &larr; Groq &larr; Cloudflare).
+                </p>
+                <ul class="bento-points">
+                  <li>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span>قراءة الروشتات المصوّرة بخط اليد (OCR) مع الرد الصوتي والبديل المصري</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="bento-thumb">
+                <img src="./assets/screenshots/mobile_ai_chat.png" alt="مساعد الذكاء الإكلينيكي في RxEgypt" width="390" height="844" />
+              </div>
+              <button type="button" class="bento-action-btn" data-open-lightbox="0">
+                <span>استعرض اللقطة</span>
+              </button>
+            </article>
+
+            <!-- Bento 2 -->
+            <article class="bento-card span-5 reveal">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="bento-head">
+                  <div class="bento-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                  </div>
+                  <span class="bento-tag">582 DAILYMED + 12 BNF/SMPC</span>
+                </div>
+                <h3 class="bento-title">2. موسوعة +600 مونوجراف إكلينيكي (للاستخدام الإرشادي)</h3>
+                <p class="bento-desc">
+                  مصدر مرجعي: DailyMed وBNF/SmPC — 401 بروتوكول بالغين مفصول بالكامل عن 368 بروتوكول أطفال، و171 حديثي الولادة Neonatal، و515 تعديل كلى، و128 تحضير وريدي IV Prep.
+                </p>
+              </div>
+              <div class="bento-thumb">
+                <img src="./assets/screenshots/mobile_monograph.png" alt="دليل المونوغرافات الإكلينيكية" width="390" height="844" />
+              </div>
+              <button type="button" class="bento-action-btn" data-open-lightbox="2">
+                <span>استعرض اللقطة</span>
+              </button>
+            </article>
+
+            <!-- Bento 3 -->
+            <article class="bento-card span-4 reveal">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="bento-head">
+                  <div class="bento-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    </svg>
+                  </div>
+                  <span class="bento-tag">WHISPER ar-EG + FUZZY</span>
+                </div>
+                <h3 class="bento-title">3. البحث الصوتي وتقريب الحروف</h3>
+                <p class="bento-desc">
+                  نطق عربي وإنجليزي لأسماء التجاري ومئات المواد الفعالة، يتسامح مع 1–2 خطأ إملائي ويظلل الحروف المطابقة بالأزرق الطبي.
+                </p>
+              </div>
+              <div class="bento-thumb">
+                <img src="./assets/screenshots/mobile_voice_search.png" alt="البحث الصوتي وتمييز الحروف" width="390" height="844" />
+              </div>
+              <button type="button" class="bento-action-btn" data-open-lightbox="1">
+                <span>استعرض اللقطة</span>
+              </button>
+            </article>
+
+            <!-- Bento 4 -->
+            <article class="bento-card span-4 reveal">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="bento-head">
+                  <div class="bento-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <ellipse cx="12" cy="5" rx="9" ry="3" />
+                      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                    </svg>
+                  </div>
+                  <span class="bento-tag">OFFLINE CATALOG · EDA</span>
+                </div>
+                <h3 class="bento-title">4. فهرس معظم الأدوية المصرية أوفلاين</h3>
+                <p class="bento-desc">
+                  معظم الأدوية المصرية بأسعارها الاسترشادية وتاريخ التحديث، مع فرز فوري للمثائل والبدائل.
+                </p>
+              </div>
+              <div class="bento-thumb">
+                <img src="./assets/screenshots/desktop_pharmacy.png" alt="فهرس الأدوية والبدائل في RxEgypt" width="1440" height="900" />
+              </div>
+              <button type="button" class="bento-action-btn" data-open-lightbox="8">
+                <span>استعرض اللقطة</span>
+              </button>
+            </article>
+
+            <!-- Bento 5 -->
+            <article class="bento-card span-4 reveal">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="bento-head">
+                  <div class="bento-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                    </svg>
+                  </div>
+                  <span class="bento-tag">3 ADAPTIVE MODES</span>
+                </div>
+                <h3 class="bento-title">5. واجهة ذكية من 3 أوضاع متخصصة</h3>
+                <p class="bento-desc">
+                  صيدلي مجتمعي، صيدلي إكلينيكي، وطبيب — وضع الطبيب يُخفي الكاشير والمخزون بالكامل لتصفح نقي بلا تشتيت.
+                </p>
+              </div>
+              <div class="bento-thumb">
+                <img src="./assets/screenshots/mobile_roles.png" alt="شاشة اختيار التخصص في RxEgypt" width="390" height="844" />
+              </div>
+              <button type="button" class="bento-action-btn" data-open-lightbox="7">
+                <span>استعرض اللقطة</span>
+              </button>
+            </article>
+
+            <!-- Bento 6 -->
+            <article class="bento-card span-6 reveal">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="bento-head">
+                  <div class="bento-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="16" x2="8" y1="13" y2="13" />
+                      <line x1="16" x2="8" y1="17" y2="17" />
+                    </svg>
+                  </div>
+                  <span class="bento-tag">DOCTOR MODE · 20s RX</span>
+                </div>
+                <h3 class="bento-title">6. صانع الروشتة الرقمية للطبيب (DigitalRxMaker)</h3>
+                <p class="bento-desc">
+                  ترويسة عيادة رقمية أو ضبط هوامش الورق المطبوع مسبقاً، أزرار التحاليل والأشعة السريعة (CBC, CRP, HbA1c, ECG)، فحص DDI وتطبيق جرعة الطفل، وطباعة A5/A4 أو واتساب مع حفظ السجل محلياً فقط.
+                </p>
+              </div>
+              <div class="bento-thumb">
+                <img src="./assets/screenshots/desktop_doctor_rx.png" alt="صانع الروشتة الرقمية على الكمبيوتر" width="1440" height="900" />
+              </div>
+              <button type="button" class="bento-action-btn" data-open-lightbox="9">
+                <span>استعرض اللقطة</span>
+              </button>
+            </article>
+
+            <!-- Bento 7 -->
+            <article class="bento-card span-6 reveal">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="bento-head">
+                  <div class="bento-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                      <line x1="12" x2="12" y1="9" y2="13" />
+                      <line x1="12" x2="12.01" y1="17" y2="17" />
+                    </svg>
+                  </div>
+                  <span class="bento-tag">SCHWARTZ + DDI + IV PREP</span>
+                </div>
+                <h3 class="bento-title">7. الحاسبات السريرية وفاحص DDI-660+</h3>
+                <p class="bento-desc">
+                  تشمل Revised Bedside Schwartz (2009) ومراحل KDIGO، وCockcroft-Gault للكبار، وحساب الجرعات بالوزن للأطفال، وتخفيف الحقن الوريدي IV Prep، وفاحص التداخلات مع توصيات DAPT/PPI.
+                </p>
+              </div>
+              <div class="bento-thumb">
+                <img src="./assets/screenshots/mobile_ddi_alert.png" alt="فاحص التداخلات الدوائية متعدد الأدوية" width="390" height="844" />
+              </div>
+              <button type="button" class="bento-action-btn" data-open-lightbox="3">
+                <span>استعرض اللقطة</span>
+              </button>
+            </article>
+
+            <!-- Bento 8 -->
+            <article class="bento-card span-6 reveal">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="bento-head">
+                  <div class="bento-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                  </div>
+                  <span class="bento-tag">POS · FEFO · ERP · OUTAGE SAFE</span>
+                </div>
+                <h3 class="bento-title">8. إدارة الصيدلية الكاملة واستمرارية الصرف بدون كهرباء</h3>
+                <p class="bento-desc">
+                  كاشير POS، مسح باركود GS1 DataMatrix / EAN-13، تشغيلات FEFO، نواقص Lost Sales، تقفيل الوردية Z-Report، مطالبات التأمين، سجل الجدول الرقمي، عهدة الطيار، وطلب المخازن B2B.
+                </p>
+              </div>
+              <div class="bento-thumb">
+                <img src="./assets/screenshots/mobile_pos.png" alt="شاشة الكاشير POS وادارة الصيدلية" width="390" height="844" />
+              </div>
+              <button type="button" class="bento-action-btn" data-open-lightbox="6">
+                <span>استعرض اللقطة</span>
+              </button>
+            </article>
+
+            <!-- Bento 9 -->
+            <article class="bento-card span-6 reveal">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="bento-head">
+                  <div class="bento-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                      <line x1="8" x2="16" y1="21" y2="21" />
+                      <line x1="12" x2="12" y1="17" y2="21" />
+                    </svg>
+                  </div>
+                  <span class="bento-tag">ANDROID + WINDOWS DESKTOP</span>
+                </div>
+                <h3 class="bento-title">9. نظام متكامل على Android وWindows مع مزامنة Drive & Sheets</h3>
+                <p class="bento-desc">
+                  شريط جانبي RTL لسطح المكتب باختصارات F1–F11 وCtrl+S/P وطباعة حرارية وA5/A4، ومزامنة Google Sheets وتشفير النسخ الاحتياطي داخل appDataFolder.
+                </p>
+              </div>
+              <div class="bento-thumb">
+                <img src="./assets/screenshots/desktop_ai_monographs.png" alt="واجهة سطح المكتب العريضة للمونوجرافات" width="1440" height="900" />
+              </div>
+              <button type="button" class="bento-action-btn" data-open-lightbox="10">
+                <span>استعرض اللقطة</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           DUAL PLATFORM POWER & COMMUNITY OUTAGE CONTINUITY
+           ============================================================ -->
+      <section class="section section-soft" id="platforms">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">MOBILE ANDROID + WINDOWS DESKTOP</span>
+            <h2 class="section-title">قوة تطبيق الموبايل وتطبيق سطح المكتب في حساب واحد</h2>
+            <p class="section-subtitle">
+              تعمل النسختان بآلية Offline-First بحيث يستمر الصيدلي والطبيب في عملهم مهما كانت ظروف الشبكة أو الكهرباء.
+            </p>
+          </div>
+
+          <div class="platforms-grid reveal">
+            <div class="platform-card">
+              <span class="platform-badge">Android · Capacitor Native</span>
+              <h3 style="font-size: 20px; font-weight: 900">تطبيق Android في جيبك في كل وقت</h3>
+              <p style="font-size: 14px; color: var(--text-muted)">
+                يعمل بسلاسة على الموبايل والتابلت مع بحث صوتي ar-EG عبر <span class="mono">rx-voice-transcribe</span>،
+                كاميرا باركود GS1 فورية، قراءة الروشتة، وطوارئ الصرف أثناء انقطاع الكهرباء.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm" style="width: fit-content" data-open-lightbox="4">
+                معاينة روشتة الموبايل
+              </button>
+            </div>
+
+            <div class="platform-card">
+              <span class="platform-badge">Windows Desktop · Electron</span>
+              <h3 style="font-size: 20px; font-weight: 900">محطة عمل Windows الكاملة للصيدلية والعيادة</h3>
+              <p style="font-size: 14px; color: var(--text-muted)">
+                شريط تنقل عربي RTL، اختصارات الكاونتر <span class="mono">F1–F11</span> و<span class="mono">Ctrl+S / Ctrl+P</span>،
+                تأكيد حفظ الفاتورة قبل الإغلاق، دعم قارئ الباركود USB والطابعات الحرارية وA5/A4.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm" style="width: fit-content" data-open-lightbox="8">
+                معاينة نسخة Windows
+              </button>
+            </div>
+          </div>
+
+          <div class="outage-callout reveal">
+            <div class="outage-callout-icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 17px; font-weight: 900; color: var(--emerald)">
+                استمرارية الصيدلي المجتمعي عند انقطاع الكهرباء أو عطل الكمبيوتر — وخصوصية الإيميل الحصرية
+              </h3>
+              <p style="font-size: 14px; color: var(--text); margin-top: 5px; line-height: 1.75">
+                بالنسبة للصيدلي المجتمعي، يمكنك الصرف فوراً من هاتفك المحمول حتى لو انقطعت الكهرباء أو حصل عطل مفاجئ في
+                جهاز الكمبيوتر؛ لأن داتا الصيدلية مربوطة ومُزامَنة بإيميلك الشخصي بين التليفون والكمبيوتر، ولا يوجد أي شخص
+                يطلع عليها غير الصيدلي صاحب الإيميل فقط (Row Level Security).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           DARK SLATE KEYNOTE BAND — CLINICAL TRUST & PRIVACY
+           ============================================================ -->
+      <section class="dark-band" id="security">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">VERIFIED EVIDENCE &amp; PRIVACY ARCHITECTURE</span>
+            <h2 class="section-title">أرقام حقيقية مراجعة من الكود المصدري — لا وعود تسويقية</h2>
+            <p class="section-subtitle">
+              شفافية كاملة في عدد المونوجرافات، فصل الجرعات العمرية، مصادر الذكاء الاصطناعي، وحدود تخزين بيانات المرضى.
+            </p>
+          </div>
+
+          <div class="dark-stats-grid reveal">
+            <div class="dark-stat-card">
+              <div class="dark-stat-num">582</div>
+              <div class="dark-stat-lbl">مصدر مرجعي: DailyMed</div>
+            </div>
+            <div class="dark-stat-card">
+              <div class="dark-stat-num">12</div>
+              <div class="dark-stat-lbl">مصدر مرجعي: BNF/SmPC</div>
+            </div>
+            <div class="dark-stat-card">
+              <div class="dark-stat-num">401 / 368</div>
+              <div class="dark-stat-lbl">بالغين / أطفال منفصلة</div>
+            </div>
+            <div class="dark-stat-card">
+              <div class="dark-stat-num">171</div>
+              <div class="dark-stat-lbl">حديثي الولادة Neonatal</div>
+            </div>
+            <div class="dark-stat-card">
+              <div class="dark-stat-num">515</div>
+              <div class="dark-stat-lbl">بروتوكول تعديل الكلى</div>
+            </div>
+            <div class="dark-stat-card">
+              <div class="dark-stat-num">128</div>
+              <div class="dark-stat-lbl">بروتوكول IV Prep</div>
+            </div>
+          </div>
+
+          <div class="dark-pillars-grid reveal">
+            <article class="dark-pillar-card">
+              <span class="dark-pillar-code">01 // ZERO HALLUCINATION RAG</span>
+              <h3>توثيق openFDA وNCBI PubMed</h3>
+              <p>
+                كل استعلام في <span class="mono">rx-clinical-chat</span> يتحقق من المونوجرافات المدمجة ونشرات
+                openFDA وملخصات NCBI PubMed الحية مع تبديل مجاني تلقائي عبر 3 محركات (Gemini &larr; Groq &larr; Cloudflare).
+              </p>
+            </article>
+
+            <article class="dark-pillar-card">
+              <span class="dark-pillar-code">02 // LAW 151/2020 &amp; LOCAL RX</span>
+              <h3>سجل المرضى <span class="mono">rx_history</span> محلي 100%</h3>
+              <p>
+                أسماء المرضى والروشتات تبقى داخل <span class="mono">IndexedDB / Dexie</span> على جهازك فقط ولا تُرسل أبداً
+                لخوادم الذكاء الاصطناعي، والنسخ الاحتياطي يقتصر على مجلد <span class="mono">appDataFolder</span> المخفي في Google Drive.
+              </p>
+            </article>
+
+            <article class="dark-pillar-card">
+              <span class="dark-pillar-code">03 // CLINICAL DISCLAIMER</span>
+              <h3>أداة دعم قرار طبي مرخّصة المفهوم</h3>
+              <p>
+                RxEgypt أداة مساعدة مخصصة للأطباء والصيادلة المؤهلين فقط؛ القرار الإكلينيكي النهائي ومطابقة الجرعة والنشرة
+                المعتمدة تظل مسؤولية الطبيب المعالج أو الصيدلي المختص.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           MAKER CREDIBILITY + SADAQAH JARIYAH DEDICATION + FAQ
+           ============================================================ -->
+      <section class="section" id="maker">
+        <div class="container">
+          <div class="founder-card reveal">
+            <img class="founder-avatar" src="./assets/app_icon.jpg" alt="د. محمد سعيد صالح" width="78" height="78" />
+            <div>
+              <h2 style="font-size: 22px; font-weight: 900">د. محمد سعيد صالح (Dr. Mohamed Said Saleh)</h2>
+              <p style="font-size: 14.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.7">
+                صيدلي إكلينيكي ومطور برمجيات — جامعة العلمين الدولية. صمّم وبنى RxEgypt ليكون متاحاً مجاناً بمساعد ذكاء
+                اصطناعي سريري وأدوات عملية حقيقية تخدم الصيادلة والأطباء في مصر يومياً بدقة المراجع العالمية وسرعة الأوفلاين.
+              </p>
+              <div class="founder-links">
+                <a class="btn btn-whatsapp btn-sm" href="https://wa.me/201213009932" target="_blank" rel="noopener">
+                  <span>واتساب 01213009932</span>
+                </a>
+                <a class="btn btn-outline btn-sm" href="mailto:boody9726@gmail.com">
+                  <span class="mono" dir="ltr">boody9726@gmail.com</span>
+                </a>
+                <a class="btn btn-outline btn-sm" href="https://github.com/Drsalehai" target="_blank" rel="noopener">
+                  <span>GitHub (@Drsalehai)</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="dedication-card reveal" id="dedication">
+            <div class="dedication-icon" aria-hidden="true">
+              <svg class="icon icon-lg" viewBox="0 0 24 24">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </div>
+            <h3>رسالة هذا العمل — صدقة جارية</h3>
+            <p>
+              جُعل هذا العمل مجاناً بالكامل لوجه الله تعالى نفعاً للناس وتسهيلاً للأمور في المجال الطبي والصيدلي، صدقةً
+              جاريةً على روح عمي رحمة الله عليه وأسكنه فسيح جناته — نسألكم الدعاء له بالرحمة والمغفرة.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="faq">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">FREQUENTLY ASKED QUESTIONS</span>
+            <h2 class="section-title">الأسئلة الشائعة بكل شفافية</h2>
+          </div>
+
+          <div class="faq-list reveal">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>هل التطبيق والذكاء الاصطناعي AI مجانيان فعلاً بدون اشتراك؟</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                نعم، RxEgypt متاح مجاناً بالكامل للصيادلة والأطباء بدون اشتراكات شهرية أو بطاقة بنكية، ويعمل المساعد
+                الإكلينيكي AI بصمود تلقائي عبر 3 محركات مجانية (Gemini &larr; Groq &larr; Cloudflare) مع توثيق openFDA وNCBI PubMed.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>ماذا أفعل لو انقطعت الكهرباء أو تعطل جهاز الكمبيوتر في الصيدلية؟</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                يمكنك الاستمرار في الصرف فوراً من هاتفك المحمول بدون توقف؛ لأن داتا الصيدلية مربوطة بإيميلك الشخصي بين
+                الهاتف والكمبيوتر، ولا يطلع عليها أحد غير الصيدلي صاحب الإيميل فقط عبر عزل Row Level Security.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>هل يتم خلط جرعات الكبار مع جرعات الأطفال في الحسابات؟</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                مطلقاً؛ جرعات الأطفال (368 بروتوكول + حاسبة Bedside Schwartz 2009) مفصولة بالكامل عن جرعات الكبار (401
+                بروتوكول + Cockcroft-Gault) في كل شاشات المونوجراف والحاسبات وصانع الروشتة الرقمية.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>هل يرى أي طرف خارجي سجل المرضى أو ملفاتي على Google Drive؟</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                لا؛ سجل <span class="mono">rx_history</span> لا يغادر جهازك أبداً ولا يُرسل إلى الذكاء الاصطناعي، والنسخ
+                الاحتياطي عبر Google Drive يستخدم نطاق <span class="mono">drive.appdata</span> المحدود بمجلد التطبيق المخفي فقط.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="legal-banner">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" x2="12" y1="8" y2="12" />
+            <line x1="12" x2="12.01" y1="16" y2="16" />
+          </svg>
+          <span>
+            تنبيه طبي وقانوني: RxEgypt أداة مساعدة لدعم القرار الطبي فقط — القرار الإكلينيكي النهائي ومطابقة النشرة
+            المعتمدة مسؤولية الطبيب أو الصيدلي المختص بالكامل.
+          </span>
+        </div>
+
+        <div class="footer-row">
+          <span>&copy; 2026 RxEgypt — مجاني 100% · تطوير د. محمد سعيد صالح (Dr. Mohamed Said Saleh)</span>
+          <div class="footer-links">
+            <a href="./privacy.html">سياسة الخصوصية (Privacy Policy)</a>
+            <a href="./terms.html">الشروط والأحكام (Terms)</a>
+            <a href="mailto:boody9726@gmail.com">boody9726@gmail.com</a>
+            <a href="https://github.com/Drsalehai" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Sticky Conversion Bar -->
+    <div class="sticky-cta-bar" id="stickyCtaBar" aria-hidden="true">
+      <div class="sticky-cta-meta">
+        <img src="./assets/app_icon.jpg" alt="RxEgypt" width="34" height="34" />
+        <div style="min-width: 0">
+          <div class="sticky-cta-title">RxEgypt v4.3.0 — مجاني 100%</div>
+          <div class="sticky-cta-sub">Android APK + Windows Desktop · AI إكلينيكي + أوفلاين</div>
+        </div>
+      </div>
+      <div class="sticky-cta-actions">
+        <button
+          type="button"
+          class="btn btn-outline btn-sm"
+          data-open-download
+          style="color: #fff; border-color: rgba(255,255,255,0.3); background: transparent"
+        >
+          تحميل مجاني
+        </button>
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://drsalehai.github.io/rxegypt-app/"
+          target="_blank"
+          rel="noopener"
+        >
+          افتح المنصة أونلاين
+        </a>
+      </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="modal-overlay" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+      <div class="modal-box">
+        <div class="modal-head">
+          <div>
+            <h3 id="downloadModalTitle" style="font-size: 20px; font-weight: 900">تحميل RxEgypt مجاناً (v4.3.0)</h3>
+            <p style="font-size: 13px; color: var(--text-muted)">اختر منصتك أو اطلب أحدث نسخة APK / EXE مباشرة عبر واتساب</p>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeDownloadModal" aria-label="إغلاق">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" x2="6" y1="6" y2="18" />
+              <line x1="6" x2="18" y1="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="download-options">
+          <div class="download-option">
+            <div>
+              <strong>النسخة السحابية المباشرة (Web App)</strong>
+              <div style="font-size: 12.5px; color: var(--text-muted)">تعمل مباشرة من المتصفح على الهاتف والكمبيوتر مجاناً</div>
+            </div>
+            <a class="btn btn-emerald btn-sm" href="https://drsalehai.github.io/rxegypt-app/" target="_blank" rel="noopener">
+              افتح منصة RxEgypt أونلاين
+            </a>
+          </div>
+
+          <div class="download-option">
+            <div>
+              <strong>تطبيق Android (APK الرسمي)</strong>
+              <div style="font-size: 12.5px; color: var(--text-muted)">أوفلاين كامل + صوت + كاميرا باركود GS1</div>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://wa.me/201213009932?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D9%85%D9%8A%D9%84%20RxEgypt%20Android%20APK" target="_blank" rel="noopener">
+              طلب رابط APK
+            </a>
+          </div>
+
+          <div class="download-option">
+            <div>
+              <strong>برنامج Windows Desktop (EXE)</strong>
+              <div style="font-size: 12.5px; color: var(--text-muted)">شريط RTL + اختصارات F1-F11 + طباعة حرارية وA5/A4</div>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://wa.me/201213009932?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D9%85%D9%8A%D9%84%20RxEgypt%20Windows%20Desktop" target="_blank" rel="noopener">
+              طلب رابط EXE
+            </a>
+          </div>
+
+          <div class="download-option">
+            <div>
+              <strong>GitHub الرسمي والمستودعات</strong>
+              <div style="font-size: 12.5px; color: var(--text-muted)">تابع الإصدارات عبر Drsalehai</div>
+            </div>
+            <a class="btn btn-outline btn-sm" href="https://github.com/Drsalehai" target="_blank" rel="noopener">
+              فتح GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen 11-Screenshot Lightbox -->
+    <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox-card">
+        <div class="modal-head">
+          <div>
+            <span class="mono" style="font-size: 12px; color: #93c5fd" id="lightboxCounter">صورة 1 من 11</span>
+            <h3 id="lightboxTitle" style="font-size: 18px; font-weight: 800; color: #ffffff"></h3>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="closeLightbox"
+            aria-label="إغلاق المعرض المكبّر"
+            style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); color: #ffffff"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" x2="6" y1="6" y2="18" />
+              <line x1="6" x2="18" y1="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="الصورة السابقة">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+          <img id="lightboxImg" src="./assets/screenshots/mobile_ai_chat.png" alt="لقطة تطبيق RxEgypt" />
+          <button type="button" class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="الصورة التالية">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-foot">
+          <span id="lightboxCaption"></span>
+          <span class="mono" style="font-size: 11px">ESC للإغلاق · الأسهم للتبديل</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // 1. Mobile Header Drawer & Scroll Reveal
+        const menuToggle = document.getElementById('mobileMenuToggle');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        if (menuToggle && mobileDrawer) {
+          menuToggle.addEventListener('click', function () {
+            const open = mobileDrawer.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(open));
+          });
+          mobileDrawer.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+              mobileDrawer.classList.remove('open');
+              menuToggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        const heroSection = document.getElementById('heroSection');
+        const stickyBar = document.getElementById('stickyCtaBar');
+        if (heroSection && stickyBar) {
+          const checkSticky = function () {
+            const show = heroSection.getBoundingClientRect().bottom < 80;
+            stickyBar.classList.toggle('is-visible', show);
+            stickyBar.setAttribute('aria-hidden', String(!show));
+          };
+          window.addEventListener('scroll', checkSticky, { passive: true });
+          checkSticky();
+        }
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealEls = document.querySelectorAll('.reveal');
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        } else {
+          const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          revealEls.forEach(function (el) { io.observe(el); });
+        }
+
+        // 2. All 11 Real Captured Screenshots (Hero Stage + Bento Lightbox)
+        const allShots = [
+          { src: './assets/screenshots/mobile_ai_chat.png', platform: 'android', pill: 'الذكاء الإكلينيكي AI', title: 'مساعد الذكاء الإكلينيكي (rx-clinical-chat)', caption: 'إجابة سريرية فورية بدون هلوسة بوضع «الكل» مع توثيق openFDA وNCBI PubMed.' },
+          { src: './assets/screenshots/mobile_voice_search.png', platform: 'android', pill: 'البحث الصوتي', title: 'البحث الصوتي وتقريب الحروف بالأزرق الطبي', caption: 'ابحث بصوتك ar-EG أو بالكتابة في معظم الأدوية المصرية بالأسعار المحدثة.' },
+          { src: './assets/screenshots/mobile_monograph.png', platform: 'android', pill: 'المونوجرافات DailyMed', title: '+600 مونوجراف إكلينيكي (للاستخدام الإرشادي)', caption: 'مصدر مرجعي: DailyMed (582) وBNF/SmPC (12) مع فصل تام لجرعات البالغين والأطفال وحديثي الولادة.' },
+          { src: './assets/screenshots/mobile_ddi_alert.png', platform: 'android', pill: 'فاحص DDI', title: 'فاحص التداخلات الدوائية (Multi-Drug DDI)', caption: 'رصد التفاعلات الحرجة والمتوسطة فورياً مثل Aspirin + Clopidogrel مع توصية PPI.' },
+          { src: './assets/screenshots/mobile_rx_maker.png', platform: 'android', pill: 'روشتة الطبيب', title: 'صانع الروشتة الرقمية للطبيب في 20 ثانية', caption: 'كتابة الروشتة مع التحاليل السريعة وحساب جرعة الطفل بالوزن والسن تلقائياً.' },
+          { src: './assets/screenshots/mobile_calculators.png', platform: 'android', pill: 'حاسبات الأطفال', title: 'منظومة الأطفال وحاسبة Bedside Schwartz 2009', caption: 'حاسبة مستقلة لجرعات الأطفال والكلى بمراحل KDIGO منفصلة عن الكبار.' },
+          { src: './assets/screenshots/mobile_pos.png', platform: 'android', pill: 'كاشير POS', title: 'إدارة الصيدلية والكاشير POS وباركود GS1', caption: 'صرف سريع، تشغيلات FEFO، نواقص، وتقفيل الورديات أوفلاين من الموبايل.' },
+          { src: './assets/screenshots/mobile_roles.png', platform: 'android', pill: 'الأوضاع الـ 3', title: 'اختيار الدور المهني وتخصيص الواجهة', caption: 'واجهات مخصصة للصيدلي المجتمعي والصيدلي الإكلينيكي والطبيب.' },
+          { src: './assets/screenshots/desktop_pharmacy.png', platform: 'windows', pill: 'صيدلية Windows', title: 'نسخة Windows Desktop — الصيدلية والبحث السريع', caption: 'شريط RTL جانبي مع اختصارات F1–F11 وسرعة الكاونتر للكمبيوتر.' },
+          { src: './assets/screenshots/desktop_doctor_rx.png', platform: 'windows', pill: 'روشتة Windows', title: 'نسخة Windows Desktop — صانع الروشتة للطبيب', caption: 'دعم ورق العيادة المطبوع مسبقاً، A5/A4، وحفظ السجل محلياً فقط.' },
+          { src: './assets/screenshots/desktop_ai_monographs.png', platform: 'windows', pill: 'المونوجرافات عريض', title: 'نسخة Windows Desktop — عرض المونوجرافات الشامل', caption: 'استعراض عريض للجرعات الوريدية والتعديل الكلوي ومراجع PubMed.' }
+        ];
+
+        let activePlatform = 'android';
+        let activeShotIndex = 0;
+
+        const heroShotPills = document.getElementById('heroShotPills');
+        const deviceShell = document.getElementById('deviceShell');
+        const desktopDots = document.getElementById('desktopChromeDots');
+        const heroDeviceImg = document.getElementById('heroDeviceImg');
+        const heroDeviceCaption = document.getElementById('heroDeviceCaption');
+        const heroDeviceCounter = document.getElementById('heroDeviceCounter');
+        const device3dFrame = document.getElementById('device3dFrame');
+        const device3dViewport = document.getElementById('device3dViewport');
+
+        function renderHeroShotPills() {
+          heroShotPills.innerHTML = '';
+          allShots.forEach(function (shot, idx) {
+            if (shot.platform !== activePlatform) return;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'shot-pill' + (idx === activeShotIndex ? ' active' : '');
+            b.textContent = shot.pill;
+            b.addEventListener('click', function () {
+              setActiveHeroShot(idx);
+            });
+            heroShotPills.appendChild(b);
+          });
+        }
+
+        function setActiveHeroShot(idx) {
+          activeShotIndex = idx;
+          const s = allShots[idx];
+          const isWin = s.platform === 'windows';
+          deviceShell.className = isWin ? 'device-shell-desktop' : 'device-shell-mobile';
+          desktopDots.style.display = isWin ? 'flex' : 'none';
+          heroDeviceImg.src = s.src;
+          heroDeviceImg.alt = s.title;
+          heroDeviceImg.width = isWin ? 1440 : 390;
+          heroDeviceImg.height = isWin ? 900 : 844;
+          heroDeviceCaption.textContent = s.title;
+          heroDeviceCounter.textContent = (idx + 1) + ' / ' + allShots.length + ' لقطة حقيقية';
+          device3dFrame.classList.remove('is-swapping');
+          void device3dFrame.offsetWidth;
+          device3dFrame.classList.add('is-swapping');
+          renderHeroShotPills();
+        }
+
+        document.querySelectorAll('[data-platform]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activePlatform = btn.getAttribute('data-platform');
+            document.querySelectorAll('[data-platform]').forEach(function (b) {
+              const on = b === btn;
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-selected', String(on));
+            });
+            const firstIdx = allShots.findIndex(function (s) { return s.platform === activePlatform; });
+            setActiveHeroShot(firstIdx >= 0 ? firstIdx : 0);
+          });
+        });
+
+        // 3D subtle perspective cursor tilt
+        if (!reducedMotion && device3dViewport) {
+          device3dViewport.addEventListener('mousemove', function (e) {
+            const rect = device3dViewport.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            device3dViewport.style.setProperty('--tilt-y', (x * 8).toFixed(2) + 'deg');
+            device3dViewport.style.setProperty('--tilt-x', (-y * 6).toFixed(2) + 'deg');
+          });
+          device3dViewport.addEventListener('mouseleave', function () {
+            device3dViewport.style.setProperty('--tilt-x', '0deg');
+            device3dViewport.style.setProperty('--tilt-y', '0deg');
+          });
+        }
+        setActiveHeroShot(0);
+
+        // 3. Lightbox Modal (11 Real Screenshots)
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        let lbIdx = 0;
+
+        function renderLightbox(idx) {
+          lbIdx = (idx + allShots.length) % allShots.length;
+          const s = allShots[lbIdx];
+          lightboxImg.src = s.src;
+          lightboxImg.alt = s.title;
+          lightboxTitle.textContent = s.title;
+          lightboxCaption.textContent = s.caption;
+          lightboxCounter.textContent = 'صورة ' + (lbIdx + 1) + ' من ' + allShots.length;
+        }
+
+        function openLightbox(idx) {
+          renderLightbox(idx);
+          lightboxModal.classList.add('open');
+        }
+
+        function closeLightboxModal() {
+          lightboxModal.classList.remove('open');
+        }
+
+        document.getElementById('heroStageZoomBtn').addEventListener('click', function () { openLightbox(activeShotIndex); });
+        device3dViewport.addEventListener('click', function () { openLightbox(activeShotIndex); });
+        device3dViewport.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(activeShotIndex); }
+        });
+        document.querySelectorAll('[data-open-lightbox]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            openLightbox(Number(el.getAttribute('data-open-lightbox')) || 0);
+          });
+        });
+        document.getElementById('lightboxPrev').addEventListener('click', function () { renderLightbox(lbIdx - 1); });
+        document.getElementById('lightboxNext').addEventListener('click', function () { renderLightbox(lbIdx + 1); });
+        document.getElementById('closeLightbox').addEventListener('click', closeLightboxModal);
+        lightboxModal.addEventListener('click', function (e) { if (e.target === lightboxModal) closeLightboxModal(); });
+
+        // 4. Simulator Tabs
+        const simTabBtns = document.querySelectorAll('[data-sim-tab]');
+        const simPanels = document.querySelectorAll('.sim-panel');
+        function activateSimTab(tabKey) {
+          simTabBtns.forEach(function (b) {
+            const on = b.getAttribute('data-sim-tab') === tabKey;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          simPanels.forEach(function (p) {
+            p.classList.toggle('active', p.id === 'sim-panel-' + tabKey);
+          });
+        }
+        simTabBtns.forEach(function (b) {
+          b.addEventListener('click', function () { activateSimTab(b.getAttribute('data-sim-tab')); });
+        });
+
+        // Also allow header/anchor links to #roles to switch directly to Role Simulator tab
+        document.querySelectorAll('a[href="#roles"]').forEach(function (link) {
+          link.addEventListener('click', function () { activateSimTab('roles'); });
+        });
+
+        // 4a. Demo 1 — Simulated Voice Search + Fuzzy Highlighting
+        const voiceCatalog = {
+          augmentin: {
+            queryLabel: '"أوجمنتين" -> Augmentin (صوت ar-EG + تقريب الحروف)',
+            rows: [
+              { pre: '', hl: 'Augmentin', post: ' 1g 14 Tab', active: 'Amoxicillin + Clavulanic Acid', price: '132.00 ج.م' },
+              { pre: '', hl: 'Augmentin', post: ' 600mg Vial I.V', active: 'Amoxicillin + Clavulanic Acid', price: '20.75 ج.م' },
+              { pre: 'Curam / ', hl: 'Augmentin', post: ' 457mg Susp (بديل متكافئ)', active: 'Amoxicillin + Clavulanic Acid', price: '76.00 ج.م' }
+            ]
+          },
+          paracetamol: {
+            queryLabel: '"باراسيتامول" -> Paracetamol (بحث بالمادة الفعالة)',
+            rows: [
+              { pre: 'Panadol Advance (', hl: 'Paracetamol', post: ' 500mg)', active: 'Paracetamol — GSK', price: '46.00 ج.م' },
+              { pre: 'Cetal 250mg/5ml (', hl: 'Paracetamol', post: ' Syrup)', active: 'Paracetamol — EIPICO', price: '24.50 ج.م' },
+              { pre: 'Abimol 500mg (', hl: 'Paracetamol', post: ' 20 Tab)', active: 'Paracetamol — Glaxo', price: '21.00 ج.م' }
+            ]
+          },
+          concor: {
+            queryLabel: '"كونكور" -> Concor / Bisoprolol (تسامح الأخطاء)',
+            rows: [
+              { pre: '', hl: 'Concor', post: ' 5mg 30 F.C. Tab', active: 'Bisoprolol Fumarate — Merck', price: '66.00 ج.م' },
+              { pre: '', hl: 'Concor', post: ' 5 Plus Tab', active: 'Bisoprolol + HCTZ', price: '81.00 ج.م' },
+              { pre: 'Biso', hl: 'cor', post: ' 5mg (مثيل مصري متاح)', active: 'Bisoprolol Fumarate', price: '39.00 ج.م' }
+            ]
+          },
+          panadol: {
+            queryLabel: '"بانادول إكسترا" -> Panadol Extra',
+            rows: [
+              { pre: '', hl: 'Panadol Extra', post: ' 24 F.C. Tab', active: 'Paracetamol + Caffeine', price: '51.00 ج.م' },
+              { pre: '', hl: 'Panadol', post: ' Sinus Relief 24 Tab', active: 'Paracetamol + Pseudoephedrine', price: '68.00 ج.م' },
+              { pre: '', hl: 'Panadol', post: ' Joint 18 ER Tab', active: 'Paracetamol Sustained Release', price: '64.00 ج.م' }
+            ]
+          }
+        };
+
+        const waveformEl = document.getElementById('simVoiceWaveform');
+        const voiceStatusEl = document.getElementById('simVoiceStatus');
+        const voiceResultsEl = document.getElementById('simVoiceResults');
+        let voiceTimer = null;
+
+        function renderVoiceResults(key) {
+          const item = voiceCatalog[key] || voiceCatalog.augmentin;
+          voiceStatusEl.textContent = item.queryLabel;
+          voiceResultsEl.innerHTML = '';
+          item.rows.forEach(function (r) {
+            const row = document.createElement('div');
+            row.className = 'sim-drug-row';
+            const left = document.createElement('div');
+            const nameEl = document.createElement('div');
+            nameEl.className = 'sim-drug-name';
+            if (r.pre) nameEl.appendChild(document.createTextNode(r.pre));
+            const mark = document.createElement('mark');
+            mark.className = 'hl-char';
+            mark.textContent = r.hl;
+            nameEl.appendChild(mark);
+            if (r.post) nameEl.appendChild(document.createTextNode(r.post));
+            const genEl = document.createElement('div');
+            genEl.className = 'sim-drug-generic';
+            genEl.textContent = r.active;
+            left.appendChild(nameEl);
+            left.appendChild(genEl);
+
+            const priceEl = document.createElement('span');
+            priceEl.className = 'sim-drug-price';
+            priceEl.textContent = r.price;
+
+            row.appendChild(left);
+            row.appendChild(priceEl);
+            voiceResultsEl.appendChild(row);
+          });
+        }
+
+        document.querySelectorAll('[data-voice-key]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-voice-key');
+            document.querySelectorAll('[data-voice-key]').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            if (voiceTimer) clearTimeout(voiceTimer);
+            waveformEl.classList.add('is-listening');
+            voiceStatusEl.textContent = 'جارٍ التقاط الصوت وتحليل النطق المصري (ar-EG)...';
+            voiceTimer = setTimeout(function () {
+              waveformEl.classList.remove('is-listening');
+              renderVoiceResults(key);
+            }, 650);
+          });
+        });
+        renderVoiceResults('augmentin');
+
+        // 4b. Demo 2 — Interactive 3-Role Switcher
+        const roleData = {
+          community: {
+            title: 'وضع الصيدلي المجتمعي الكامل — مجاني 100%',
+            desc: 'شاشة تجمع البحث الصوتي، الكاشير POS بالباركود GS1، وتشغيلات FEFO — مع استمرارية الصرف من الهاتف حتى لو انقطعت الكهرباء أو تعطل الكمبيوتر.',
+            tabs: ['الرئيسية والأدوية', 'المخزون والـ POS', 'الذكاء الإكلينيكي', 'الطلب من المخازن', 'المزيد'],
+            benefits: [
+              'اصرف فوراً من هاتفك المحمول لو انقطعت الكهرباء أو تعطل الكمبيوتر دون أي توقف.',
+              'بيانات الصيدلية مربوطة بإيميلك الشخصي بين التليفون والكمبيوتر ولا يطلع عليها غيرك (RLS).',
+              'مساعد ذكاء إكلينيكي مجاني مع كاشير POS وتنبيهات التداخلات والبديل المصري الأرخص.'
+            ],
+            proof: 'إثبات الأمان والاستمرارية: بيانات صيدليتك مربوطة بإيميلك فقط وتعمل أوفلاين عند انقطاع الكهرباء أو النت.',
+            img: './assets/screenshots/mobile_pos.png',
+            caption: 'شاشة الصيدلي المجتمعي — الكاشير POS والباركود وفواتير الصرف',
+            lb: 6
+          },
+          clinical: {
+            title: 'وضع الصيدلي الإكلينيكي والمستشفيات — مجاني 100%',
+            desc: 'مرجع سريري نقي خالٍ من فوضى المبيعات والكاشير، يركز على +600 مونوجراف بمصادر DailyMed وBNF/SmPC (للاستخدام الإرشادي)، تعديل الكلى، والتحضير الوريدي IV.',
+            tabs: ['المونوجراف والأدوية', 'التفاعلات والجرعات', 'الذكاء الإكلينيكي', 'الحاسبات والـ IV', 'المزيد'],
+            benefits: [
+              'فصل دائم لجرعات الكبار عن الأطفال وحديثي الولادة مع Bedside Schwartz وCockcroft-Gault.',
+              '515 بروتوكول تعديل كلى + 128 تحضير وحقن وريدي IV Prep + مصفوفة Y-Site.',
+              'مساعد ذكاء إكلينيكي إرشادي يعرض روابط openFDA وأبحاث NCBI PubMed.'
+            ],
+            proof: 'إثبات العزل الإكلينيكي: +600 مونوجراف إرشادي (582 مصدر DailyMed و12 مصدر BNF/SmPC) متاحة أوفلاين بالكامل.',
+            img: './assets/screenshots/mobile_monograph.png',
+            caption: 'شاشة الصيدلي الإكلينيكي — +600 مونوجراف إرشادي (DailyMed / BNF/SmPC) وتعديلات الكلى',
+            lb: 2
+          },
+          doctor: {
+            title: 'وضع الطبيب والعيادة السريع — روشتة في 20 ثانية',
+            desc: 'بيئة نظيفة للطبيب تخفي الكاشير والمخزون بالكامل، وتضع صانع الروشتة الرقمية وحاسبة جرعة الطفل وفحص DDI في الصدارة.',
+            tabs: ['دليل الأدوية والأسعار', 'اكتب روشتة', 'الذكاء الإكلينيكي', 'التفاعلات والجرعات', 'قوالبي والإعدادات'],
+            benefits: [
+              'دعم ترويسة العيادة أو ورق العيادة المطبوع مسبقاً مع شرائح التحاليل والأشعة.',
+              'حساب جرعة الطفل بالوزن والسن تلقائياً مع تنبيه التداخلات الدوائية الكبرى.',
+              'طباعة A5/A4 صفحة واحدة أو إرسال واتساب مع حفظ سجل المرضى محلياً فقط.'
+            ],
+            proof: 'إثبات عزل الطبيب: الكاشير POS والمخزون والموردين مخفية بالكامل في وضع الطبيب.',
+            img: './assets/screenshots/mobile_rx_maker.png',
+            caption: 'شاشة الطبيب — صانع الروشتة الرقمية والتحاليل وحساب جرعة الأطفال',
+            lb: 4
+          }
+        };
+
+        let activeRoleLb = 6;
+        function selectRole(roleKey) {
+          const r = roleData[roleKey];
+          if (!r) return;
+          activeRoleLb = r.lb;
+          document.querySelectorAll('[data-role-key]').forEach(function (btn) {
+            const on = btn.getAttribute('data-role-key') === roleKey;
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-selected', String(on));
+          });
+          document.getElementById('roleTitle').textContent = r.title;
+          document.getElementById('roleDesc').textContent = r.desc;
+
+          const tabsWrap = document.getElementById('roleFiveTabs');
+          tabsWrap.innerHTML = '';
+          r.tabs.forEach(function (t) {
+            const sp = document.createElement('span');
+            sp.className = 'five-tab-chip';
+            sp.textContent = t;
+            tabsWrap.appendChild(sp);
+          });
+
+          const benWrap = document.getElementById('roleBenefits');
+          benWrap.innerHTML = '';
+          r.benefits.forEach(function (b) {
+            const li = document.createElement('li');
+            li.innerHTML = '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span></span>';
+            li.querySelector('span').textContent = b;
+            benWrap.appendChild(li);
+          });
+
+          document.getElementById('roleProofText').textContent = r.proof;
+          const imgEl = document.getElementById('rolePreviewImg');
+          imgEl.src = r.img;
+          imgEl.alt = r.caption;
+          document.getElementById('rolePreviewCaption').textContent = r.caption;
+        }
+
+        document.querySelectorAll('[data-role-key]').forEach(function (btn) {
+          btn.addEventListener('click', function () { selectRole(btn.getAttribute('data-role-key')); });
+        });
+        document.getElementById('rolePreviewImg').addEventListener('click', function () { openLightbox(activeRoleLb); });
+        selectRole('community');
+
+        // 4c. Demo 3 — Interactive DDI Safety Preview
+        const selectedDdi = new Set(['aspirin', 'clopidogrel']);
+        const ddiOutput = document.getElementById('ddiOutputContainer');
+
+        function renderDdiOutput() {
+          ddiOutput.innerHTML = '';
+          const hasAsa = selectedDdi.has('aspirin');
+          const hasClop = selectedDdi.has('clopidogrel');
+          const hasOmep = selectedDdi.has('omeprazole');
+          const hasWarf = selectedDdi.has('warfarin');
+
+          if (!hasAsa && !hasClop && !hasWarf) {
+            ddiOutput.innerHTML = '<div class="ddi-safe-box">اختر دواءين أو أكثر أعلاه لفحص التداخلات الدوائية وتوصيات الحماية الفورية.</div>';
+            return;
+          }
+
+          if (hasAsa && hasClop) {
+            const box = document.createElement('div');
+            box.className = 'ddi-alert-box';
+            box.innerHTML =
+              '<div class="ddi-alert-title">' +
+              '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>' +
+              '<span>تنبيه DAPT مزدوج: Aspirin + Clopidogrel — ارتفاع خطر نزيف الجهاز الهضمي</span>' +
+              '</div>' +
+              '<p style="font-size:13.5px; color:#7f1d1d;">الجمع بين الأسبرين والكلوبيدوجريل يضاعف احتمالية النزيف المعوي، خاصة مع كبار السن أو تاريخ القرحة.</p>' +
+              '<div class="ddi-ppi-box">التوصية الإكلينيكية: أضف <strong>Pantoprazole 40mg OD</strong> (أو Famotidine) لحماية المعدة بدون تعطيل إنزيم CYP2C19.</div>';
+            if (hasOmep) {
+              const cyp = document.createElement('div');
+              cyp.className = 'ddi-cyp-warn';
+              cyp.textContent = 'تحذير إضافي (Omeprazole + Clopidogrel): الأوميبرازول يثبط CYP2C19 وقد يقلل فعالية كلوبيدوجريل — يُفضّل استبداله بـ Pantoprazole.';
+              box.appendChild(cyp);
+            }
+            ddiOutput.appendChild(box);
+          }
+
+          if (hasWarf && hasAsa) {
+            const wbox = document.createElement('div');
+            wbox.className = 'ddi-alert-box';
+            wbox.style.marginTop = '8px';
+            wbox.innerHTML =
+              '<div class="ddi-alert-title"><span>تنبيه حرج (Major DDI): Warfarin + Aspirin</span></div>' +
+              '<p style="font-size:13.5px; color:#7f1d1d;">زيادة شديدة في خطر النزيف؛ تتطلب متابعة لصيقة للـ INR وتوجيه الطبيب المعالج.</p>';
+            ddiOutput.appendChild(wbox);
+          }
+
+          if (!hasAsa && hasClop && hasOmep) {
+            const cobox = document.createElement('div');
+            cobox.className = 'ddi-cyp-warn';
+            cobox.textContent = 'تداخل CYP2C19: Omeprazole يقلل تحوّل Clopidogrel لصورته الفعالة — البديل الآمن: Pantoprazole.';
+            ddiOutput.appendChild(cobox);
+          } else if (ddiOutput.innerHTML === '') {
+            ddiOutput.innerHTML = '<div class="ddi-safe-box">لا توجد تداخلات خطيرة مسجلة بين الخيارات المحددة حالياً (فعّل Aspirin + Clopidogrel لمشاهدة تنبيه DAPT).</div>';
+          }
+        }
+
+        document.querySelectorAll('[data-ddi-drug]').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            const drug = chip.getAttribute('data-ddi-drug');
+            if (selectedDdi.has(drug)) {
+              selectedDdi.delete(drug);
+              chip.classList.remove('active');
+            } else {
+              selectedDdi.add(drug);
+              chip.classList.add('active');
+            }
+            renderDdiOutput();
+          });
+        });
+        renderDdiOutput();
+
+        // 4d. Demo 4 — Bedside Schwartz (2009) Pediatric eGFR Calculator
+        const hSlider = document.getElementById('schwartzHeightSlider');
+        const sSlider = document.getElementById('schwartzScrSlider');
+        const hValEl = document.getElementById('schwartzHeightVal');
+        const sValEl = document.getElementById('schwartzScrVal');
+        const egfrNumEl = document.getElementById('schwartzEgfrNum');
+        const kdigoEl = document.getElementById('schwartzKdigoBadge');
+        let scrUnit = 'mg/dL';
+
+        function updateSchwartz() {
+          const heightCm = parseFloat(hSlider.value);
+          const rawScr = parseFloat(sSlider.value);
+          const scrMgDl = scrUnit === 'umol/L' ? rawScr / 88.4 : rawScr;
+          const egfr = (0.413 * heightCm) / Math.max(scrMgDl, 0.05);
+
+          hValEl.textContent = heightCm + ' cm';
+          sValEl.textContent = scrUnit === 'umol/L' ? Math.round(rawScr) + ' µmol/L' : rawScr.toFixed(1) + ' mg/dL';
+          egfrNumEl.textContent = egfr.toFixed(1);
+
+          kdigoEl.className = 'kdigo-pill';
+          if (egfr >= 90) {
+            kdigoEl.classList.add('kdigo-g1');
+            kdigoEl.textContent = 'G1 — ≥90 (Normal / High)';
+          } else if (egfr >= 60) {
+            kdigoEl.classList.add('kdigo-g2');
+            kdigoEl.textContent = 'G2 — 60–89 (Mildly Decreased)';
+          } else if (egfr >= 45) {
+            kdigoEl.classList.add('kdigo-g3');
+            kdigoEl.textContent = 'G3a — 45–59 (Mild–Moderate)';
+          } else if (egfr >= 30) {
+            kdigoEl.classList.add('kdigo-g3');
+            kdigoEl.textContent = 'G3b — 30–44 (Moderate–Severe)';
+          } else if (egfr >= 15) {
+            kdigoEl.classList.add('kdigo-g4');
+            kdigoEl.textContent = 'G4 — 15–29 (Severely Decreased)';
+          } else {
+            kdigoEl.classList.add('kdigo-g4');
+            kdigoEl.textContent = 'G5 — <15 (Kidney Failure)';
+          }
+        }
+
+        document.querySelectorAll('[data-scr-unit]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const nextUnit = btn.getAttribute('data-scr-unit');
+            if (nextUnit === scrUnit) return;
+            const curVal = parseFloat(sSlider.value);
+            scrUnit = nextUnit;
+            document.querySelectorAll('[data-scr-unit]').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            if (scrUnit === 'umol/L') {
+              sSlider.min = '18';
+              sSlider.max = '310';
+              sSlider.step = '1';
+              sSlider.value = String(Math.min(310, Math.max(18, Math.round(curVal * 88.4))));
+            } else {
+              sSlider.min = '0.2';
+              sSlider.max = '3.5';
+              sSlider.step = '0.1';
+              sSlider.value = String(Math.min(3.5, Math.max(0.2, (curVal / 88.4).toFixed(1))));
+            }
+            updateSchwartz();
+          });
+        });
+
+        hSlider.addEventListener('input', updateSchwartz);
+        sSlider.addEventListener('input', updateSchwartz);
+        updateSchwartz();
+
+        // 5. FAQ Accordion + Download Modal + ESC/Arrow Keys
+        document.querySelectorAll('.faq-item .faq-trigger').forEach(function (tr) {
+          tr.addEventListener('click', function () {
+            const item = tr.closest('.faq-item');
+            const isOpen = item.classList.toggle('open');
+            tr.setAttribute('aria-expanded', String(isOpen));
+          });
+        });
+
+        const downloadModal = document.getElementById('downloadModal');
+        document.querySelectorAll('[data-open-download]').forEach(function (b) {
+          b.addEventListener('click', function () { downloadModal.classList.add('open'); });
+        });
+        document.getElementById('closeDownloadModal').addEventListener('click', function () {
+          downloadModal.classList.remove('open');
+        });
+        downloadModal.addEventListener('click', function (e) {
+          if (e.target === downloadModal) downloadModal.classList.remove('open');
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeLightboxModal();
+            downloadModal.classList.remove('open');
+          } else if (lightboxModal.classList.contains('open')) {
+            if (e.key === 'ArrowLeft') renderLightbox(lbIdx + 1);
+            if (e.key === 'ArrowRight') renderLightbox(lbIdx - 1);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
