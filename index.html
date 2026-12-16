@@ -6,12 +6,12 @@
     <title>RxEgypt — المنصة الطبية المجانية بالذكاء الاصطناعي للصيدلي والطبيب</title>
     <meta
       name="description"
-      content="RxEgypt منصة طبية وإكلينيكية مجانية 100% على Android وWindows Desktop: مساعد ذكاء اصطناعي بمصادر openFDA وNCBI PubMed الإرشادية، معظم الأدوية المصرية أوفلاين، +600 مونوجراف إكلينيكي بمصادر DailyMed وBNF/SmPC (للاستخدام الإرشادي)، صانع الروشتة الرقمية، وإدارة الصيدلية."
+      content="RxEgypt منصة طبية وإكلينيكية مجانية 100% على Android وWindows Desktop: نظام كاشير وإدارة الصيدلية الموحّد (Pharmacy OS) بواجهتين، معظم الأدوية المصرية أوفلاين، 2,100 مونوجراف إكلينيكي أوفلاين (+600 موثق و1,500 openFDA)، محرك تفاعلات DDInter 2.0 (+234 ألف تفاعل)، صانع الروشتة الرقمية، ومساعد AI سريري."
     />
     <meta property="og:title" content="RxEgypt — المنصة الطبية المجانية للصيدلي والطبيب" />
     <meta
       property="og:description"
-      content="معظم الأدوية المصرية أوفلاين، +600 مونوجراف بمصادر DailyMed وBNF/SmPC (للاستخدام الإرشادي)، فاحص التداخلات DDI، حاسبة Bedside Schwartz، صانع الروشتة الرقمية، ومساعد AI سريري مجاني."
+      content="مجاني 100%: معظم الأدوية المصرية أوفلاين، 2,100 مونوجراف إكلينيكي (+600 موثق + 1,500 openFDA + 186 MHRA ▼ + 538 WHO eEML)، محرك DDInter 2.0، ونظام الكاشير الموحّد Pharmacy OS باستوديوهات الفواتير والباركود."
     />
     <meta property="og:image" content="./assets/app_icon.jpg" />
     <meta name="theme-color" content="#0B63CE" />
@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -41,6 +41,7 @@
 
         <nav class="nav-links" aria-label="التنقل الرئيسي">
           <a href="#simulator">استعراض تفاعلي</a>
+          <a href="#pharmacy-os">نظام الصيدلية OS</a>
           <a href="#bento">كل الأدوات</a>
           <a href="#roles">الأوضاع الثلاثة</a>
           <a href="#platforms">الموبايل والكمبيوتر</a>
@@ -84,7 +85,8 @@
       <div class="mobile-drawer" id="mobileDrawer">
         <div class="container mobile-drawer-links">
           <a href="#simulator">استعراض تفاعلي</a>
-          <a href="#bento">كل الأدوات (9 مجموعات)</a>
+          <a href="#pharmacy-os">نظام الصيدلية OS</a>
+          <a href="#bento">كل الأدوات (9 منظومات)</a>
           <a href="#roles">الأوضاع الثلاثة</a>
           <a href="#platforms">الموبايل والكمبيوتر</a>
           <a href="#security">الشفافية والخصوصية</a>
@@ -111,9 +113,9 @@
             </h1>
 
             <p class="hero-desc anim-stagger-3">
-              أول بيئة عمل عربية طبية تجمع <strong>معظم الأدوية المصرية</strong> أوفلاين بأسعارها الاسترشادية، و
-              <strong>+600 مونوجراف إكلينيكي</strong> (مصدر مرجعي: DailyMed وBNF/SmPC — للاستخدام الإرشادي)، مع مساعد ذكاء اصطناعي مجاني يعرض روابط
-              <strong>openFDA</strong> و<strong>NCBI PubMed</strong> — بدون أي اشتراكات أو كروت بنكية.
+              أول بيئة عمل عربية طبية مجانية 100% تجمع <strong>معظم الأدوية المصرية</strong> أوفلاين، و
+              <strong>2,100 مونوجراف أوفلاين</strong> (منها <strong>+600 مونوجراف إكلينيكي موثق</strong> بمصادر DailyMed وPubMed + 1,500 مرجع رسمي من openFDA، و186 دواء MHRA ▼، و538 دواء WHO eEML)، مع محرك التفاعلات
+              <strong>DDInter 2.0</strong> (+234 ألف تفاعل) ونظام الكاشير وإدارة الصيدلية الموحّد <strong>Pharmacy OS</strong> — بدون أي اشتراكات أو كروت بنكية.
             </p>
 
             <div class="hero-cta-row anim-stagger-3">
@@ -169,20 +171,39 @@
                 </svg>
                 <span>بيانات المرضى محلياً 100%</span>
               </span>
+              <span class="proof-chip">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                <span>وضع ليلي ونهاري كامل (Light &amp; Dark)</span>
+              </span>
+              <span class="proof-chip">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="17 1 21 5 17 9" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <polyline points="7 23 3 19 7 15" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+                <span>الواجهة المتقدمة ⇄ الكاشير الكلاسيكي</span>
+              </span>
             </div>
 
             <div class="hero-metrics-bar anim-stagger-4">
               <div class="hero-metric-box">
-                <div class="hero-metric-val">+600</div>
-                <div class="hero-metric-lbl">مونوجراف إكلينيكي (582 FDA · 12 BNF)</div>
+                <div class="hero-metric-val">2,100</div>
+                <div class="hero-metric-lbl">مونوجراف أوفلاين (+600 موثق + 1,500 FDA)</div>
               </div>
               <div class="hero-metric-box">
-                <div class="hero-metric-val">20 ثانية</div>
-                <div class="hero-metric-lbl">روشتة رقمية كاملة بالوزن والـ DDI</div>
+                <div class="hero-metric-val">+234,584</div>
+                <div class="hero-metric-lbl">تفاعل دوائي DDInter 2.0 + ONC + FDA</div>
+              </div>
+              <div class="hero-metric-box">
+                <div class="hero-metric-val">96 / 66</div>
+                <div class="hero-metric-lbl">تقرير تحليلي (17 للصيدلية) + سؤال ذكي فوري</div>
               </div>
               <div class="hero-metric-box">
                 <div class="hero-metric-val">100%</div>
-                <div class="hero-metric-lbl">أوفلاين أولاً + مجاني بالكامل</div>
+                <div class="hero-metric-lbl">مجاني وأوفلاين أولاً · Light &amp; Dark</div>
               </div>
             </div>
           </div>
@@ -260,7 +281,7 @@
               <span class="device-caption-text" id="heroDeviceCaption">
                 المساعد الإكلينيكي الذكي AI مع توثيق openFDA وNCBI PubMed
               </span>
-              <span class="mono" style="font-size: 11.5px; color: var(--text-light)" id="heroDeviceCounter">
+              <span class="tabular" style="font-size: 11.5px; color: var(--text-light)" id="heroDeviceCounter">
                 1 / 11 لقطة حقيقية
               </span>
             </div>
@@ -585,9 +606,207 @@
       </section>
 
       <!-- ============================================================
+           UNIFIED PHARMACY OS SHOWCASE (DUAL UI + STUDIOS + REPORTS)
+           ============================================================ -->
+      <section class="section" id="pharmacy-os">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">UNIFIED PHARMACY OS // DUAL CASHIER MODE</span>
+            <h2 class="section-title">نظام الكاشير وإدارة الصيدلية الموحّد (Pharmacy OS)</h2>
+            <p class="section-subtitle">
+              بيئة صيدلية متكاملة تحت تبويب واحد <strong>(الكاشير)</strong> تعمل أوفلاين بالكامل، مع زر تبديل فوري بضغطة واحدة بين
+              <strong>الواجهة المتقدمة ⇄ الكاشير الكلاسيكي</strong> دون فقدان أي فاتورة أو بيانات.
+            </p>
+          </div>
+
+          <div class="pos-os-grid">
+            <article class="pos-os-card reveal">
+              <div class="pos-os-card-head">
+                <div class="pos-os-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <line x1="2" x2="22" y1="10" y2="10" />
+                    <line x1="6" x2="10" y1="15" y2="15" />
+                  </svg>
+                </div>
+                <span class="pos-os-tag">FEFO · F1–F12 · MULTI-PRICE</span>
+              </div>
+              <h3 class="pos-os-title">نقطة بيع أوفلاين بواجهتين وقواعد FEFO</h3>
+              <p class="pos-os-desc">
+                تبديل فوري بين <strong>الواجهة المتقدمة</strong> و<strong>الكاشير الكلاسيكي</strong>، مع قائمة دفع علوية سريعة وأصناف ومستلزمات قابلة للتخصيص.
+              </p>
+              <ul class="pos-os-list">
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>البيع بالأقرب انتهاءً أولاً (FEFO) ومنع بيع منتهي الصلاحية</span>
+                </li>
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>تعدد الأسعار (سعر قديم / سعر جديد) وبيع بالعلبة أو الشريط</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="pos-os-card reveal">
+              <div class="pos-os-card-head">
+                <div class="pos-os-icon is-emerald">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                    <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                    <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                    <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                    <line x1="7" x2="17" y1="12" y2="12" />
+                  </svg>
+                </div>
+                <span class="pos-os-tag">SHELF SCAN · MM/YY</span>
+              </div>
+              <h3 class="pos-os-title">جرد الرف بالباركود وحساب التكلفة</h3>
+              <p class="pos-os-desc">
+                أدخل رصيد الرف مباشرة بمسح الباركود أو البحث بالاسم: عدد العلب والشرائط الفكة وتاريخ الصلاحية ورقم التشغيلة.
+              </p>
+              <ul class="pos-os-list">
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>حساب تلقائي لتكلفة الصيدلي بهامش ربح قابل للتخصيص</span>
+                </li>
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>مؤشرات فورية للكميات والقيمة ومنتهي أو قريب الصلاحية</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="pos-os-card reveal">
+              <div class="pos-os-card-head">
+                <div class="pos-os-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="6 9 6 2 18 2 18 9" />
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <rect x="6" y="14" width="12" height="8" />
+                  </svg>
+                </div>
+                <span class="pos-os-tag">15 THERMAL + 7 A4/A5</span>
+              </div>
+              <h3 class="pos-os-title">استوديو الفواتير والطباعة الحرارية</h3>
+              <p class="pos-os-desc">
+                تخصيص كامل للفواتير مع <strong>15 قالب حراري</strong> (بينها قالب <strong>صيدلية</strong> المتخصص) و<strong>7 قوالب A4/A5</strong> بكل مقاسات الورق.
+              </p>
+              <ul class="pos-os-list">
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>باركود الفاتورة وواتساب QR وعرض الصلاحية والتشغيلة</span>
+                </li>
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>ملاحظات الجرعة للمريض وإعدادات الشعار والألوان والخطوط</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="pos-os-card reveal">
+              <div class="pos-os-card-head">
+                <div class="pos-os-icon is-emerald">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                    <line x1="7" x2="7.01" y1="7" y2="7" />
+                  </svg>
+                </div>
+                <span class="pos-os-tag">11 SIZES · 21 DESIGNS</span>
+              </div>
+              <h3 class="pos-os-title">استوديو طباعة الباركود والملصقات</h3>
+              <p class="pos-os-desc">
+                معاينة حية لملصقات الأدوية مع <strong>11 مقاس ستيكر</strong> (من 40×20 حتى 100×70 مم) و<strong>21 تصميم</strong> لملصقات الصيدلية.
+              </p>
+              <ul class="pos-os-list">
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>دعم الطباعة الحرارية بنمط رول أو صفحات ستيكر A4</span>
+                </li>
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>ملصقات السعر الكبير، قبل وبعد الخصم، وتاريخ الصلاحية</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="pos-os-card reveal">
+              <div class="pos-os-card-head">
+                <div class="pos-os-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="18" x2="18" y1="20" y2="10" />
+                    <line x1="12" x2="12" y1="20" y2="4" />
+                    <line x1="6" x2="6" y1="20" y2="14" />
+                  </svg>
+                </div>
+                <span class="pos-os-tag">96 REPORTS · 66 Q&amp;A</span>
+              </div>
+              <h3 class="pos-os-title">96 تقرير تحليلي و«افهم صيدليتك»</h3>
+              <p class="pos-os-desc">
+                منظومة تقارير شاملة تضم <strong>96 تقريراً</strong> (منها <strong>17 تقرير متخصص للصيدلية</strong> والصلاحية والتشغيلات) ومحرك <strong>افهم صيدليتك</strong> بـ <strong>66 سؤالاً فورياً</strong>.
+              </p>
+              <ul class="pos-os-list">
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>تحليل المبيعات، الأرباح، النواقص، البدائل، والورديات</span>
+                </li>
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>إجابات رقمية لحظية من داتا صيدليتك المحلية أوفلاين</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="pos-os-card reveal">
+              <div class="pos-os-card-head">
+                <div class="pos-os-icon is-emerald">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </div>
+                <span class="pos-os-tag">RBAC · UNDO LOG · SYNC</span>
+              </div>
+              <h3 class="pos-os-title">صلاحيات الفريق وسجل التراجع Undo</h3>
+              <p class="pos-os-desc">
+                إدارة أدوار الصيادلة والمساعدين برقم PIN، مراقبة سجل العمليات، وإمكانية التراجع المنظم عن الإجراءات مع مزامنة ثنائية.
+              </p>
+              <ul class="pos-os-list">
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>عزل تكلفة المدير وإظهار هامش الربح بصلاحية المالك فقط</span>
+                </li>
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>تراجع Undo عن التعديلات ومزامنة آمنة مع الموبايل والـ Desktop</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="pos-os-badge-row reveal">
+            <span class="pos-os-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>الواجهة المتقدمة ⇄ الكاشير الكلاسيكي بضغطة واحدة</span>
+            </span>
+            <span class="pos-os-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>15 قالب حراري + 7 قوالب A4/A5</span>
+            </span>
+            <span class="pos-os-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>11 مقاس × 21 تصميم باركود</span>
+            </span>
+            <span class="pos-os-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>96 تقرير تحليلي + 66 سؤال ذكي فوري</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
            APPLE-STYLE BENTO GRID — ALL 9 REAL TOOL SUITES
            ============================================================ -->
-      <section class="section" id="bento">
+      <section class="section section-soft" id="bento">
         <div class="container">
           <div class="section-header reveal">
             <span class="section-kicker">ALL 9 MODULES VERIFIED IN CODEBASE</span>
@@ -610,15 +829,15 @@
                   </div>
                   <span class="bento-tag">AI · ZERO HALLUCINATION · FREE</span>
                 </div>
-                <h3 class="bento-title">1. مساعد الذكاء الإكلينيكي (rx-clinical-chat)</h3>
+                <h3 class="bento-title">1. مساعد الذكاء الإكلينيكي (أونلاين وأوفلاين)</h3>
                 <p class="bento-desc">
-                  يعمل بوضع «الكل (شامل)» افتراضياً مع ترجمة الاستعلام العربي للبحث الموثق في <strong>openFDA</strong> و
-                  <strong>NCBI PubMed</strong> وصمود تلقائي عبر 3 محركات مجانية (Gemini &larr; Groq &larr; Cloudflare).
+                  يعرض ردوداً إكلينيكية مهيكلة مع شارات الخطورة، ويكتشف تلقائياً استفسارات الحمل والرضاعة والجرعات الكلوية أوفلاين بدون مقارنة الدواء بنفسه، مع توثيق
+                  <strong>openFDA</strong> و<strong>NCBI PubMed</strong> عبر 3 محركات مجانية (Gemini &larr; Groq &larr; Cloudflare).
                 </p>
                 <ul class="bento-points">
                   <li>
                     <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                    <span>قراءة الروشتات المصوّرة بخط اليد (OCR) مع الرد الصوتي والبديل المصري</span>
+                    <span>أولوية تامّة لاستقرار الخدمة: لا ينقطع المساعد الإكلينيكي عند تعذّر المزامنة السحابية</span>
                   </li>
                 </ul>
               </div>
@@ -640,11 +859,11 @@
                       <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                     </svg>
                   </div>
-                  <span class="bento-tag">582 DAILYMED + 12 BNF/SMPC</span>
+                  <span class="bento-tag">2,100 MONOGRAPHS · MHRA ▼ · WHO EML</span>
                 </div>
-                <h3 class="bento-title">2. موسوعة +600 مونوجراف إكلينيكي (للاستخدام الإرشادي)</h3>
+                <h3 class="bento-title">2. موسوعة 2,100 مونوجراف إكلينيكي أوفلاين</h3>
                 <p class="bento-desc">
-                  مصدر مرجعي: DailyMed وBNF/SmPC — 401 بروتوكول بالغين مفصول بالكامل عن 368 بروتوكول أطفال، و171 حديثي الولادة Neonatal، و515 تعديل كلى، و128 تحضير وريدي IV Prep.
+                  تضم <strong>+600 مونوجراف إكلينيكي موثق</strong> (جرعات البالغين، الأطفال، حديثي الولادة، تعديل الكلى CrCl/eGFR، تحضير وريدي IV Prep، وروابط DailyMed وPubMed) + <strong>1,500 مرجع رسمي من openFDA</strong> + <strong>186 دواء MHRA (▼)</strong> + <strong>538 دواء WHO eEML</strong> مربوطين مباشرة بالبراندات المصرية وأسعارها.
                 </p>
               </div>
               <div class="bento-thumb">
@@ -691,11 +910,11 @@
                       <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
                     </svg>
                   </div>
-                  <span class="bento-tag">OFFLINE CATALOG · EDA</span>
+                  <span class="bento-tag">COMPACT 3×3 GRID · GOOGLE IMAGES</span>
                 </div>
-                <h3 class="bento-title">4. فهرس معظم الأدوية المصرية أوفلاين</h3>
+                <h3 class="bento-title">4. فهرس معظم الأدوية المصرية والمثائل والبدائل</h3>
                 <p class="bento-desc">
-                  معظم الأدوية المصرية بأسعارها الاسترشادية وتاريخ التحديث، مع فرز فوري للمثائل والبدائل.
+                  شبكة بطاقات مدمجة مع درج تفاصيل شامل، رابط مباشر لصورة الدواء في جوجل، ومثائل وبدائل دقيقة بنفس الشكل الصيدلي مع حساب التوفير للوحدة.
                 </p>
               </div>
               <div class="bento-thumb">
@@ -769,11 +988,11 @@
                       <line x1="12" x2="12.01" y1="17" y2="17" />
                     </svg>
                   </div>
-                  <span class="bento-tag">SCHWARTZ + DDI + IV PREP</span>
+                  <span class="bento-tag">DDINTER 2.0 + ONC + OPENFDA</span>
                 </div>
-                <h3 class="bento-title">7. الحاسبات السريرية وفاحص DDI-660+</h3>
+                <h3 class="bento-title">7. الحاسبات السريرية ومحرك DDInter 2.0 (+234 ألف تفاعل)</h3>
                 <p class="bento-desc">
-                  تشمل Revised Bedside Schwartz (2009) ومراحل KDIGO، وCockcroft-Gault للكبار، وحساب الجرعات بالوزن للأطفال، وتخفيف الحقن الوريدي IV Prep، وفاحص التداخلات مع توصيات DAPT/PPI.
+                  محرك تفاعلات دوائية أوفلاين بالكامل يجمع <strong>DDInter 2.0</strong> (أكثر من 234 ألف تفاعل مصنّف عبر 14 مجموعة ATC) و<strong>ONC High-Priority</strong> و<strong>openFDA</strong> مع حاسبات Bedside Schwartz (2009) وCockcroft-Gault وIV Prep.
                 </p>
               </div>
               <div class="bento-thumb">
@@ -794,11 +1013,11 @@
                       <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                     </svg>
                   </div>
-                  <span class="bento-tag">POS · FEFO · ERP · OUTAGE SAFE</span>
+                  <span class="bento-tag">PHARMACY OS · FEFO · PRINT STUDIOS</span>
                 </div>
-                <h3 class="bento-title">8. إدارة الصيدلية الكاملة واستمرارية الصرف بدون كهرباء</h3>
+                <h3 class="bento-title">8. نظام الكاشير وإدارة الصيدلية الموحّد (واجهتان)</h3>
                 <p class="bento-desc">
-                  كاشير POS، مسح باركود GS1 DataMatrix / EAN-13، تشغيلات FEFO، نواقص Lost Sales، تقفيل الوردية Z-Report، مطالبات التأمين، سجل الجدول الرقمي، عهدة الطيار، وطلب المخازن B2B.
+                  واجهة متقدمة ⇄ كاشير كلاسيكي، قواعد FEFO وتعدد الأسعار، جرد الرف بالباركود، 15 قالب فاتورة حراري + 7 A4/A5، استوديو باركود (11 مقاس × 21 تصميم)، 96 تقرير تحليلي (17 للصيدلية) و66 سؤال ذكي.
                 </p>
               </div>
               <div class="bento-thumb">
@@ -820,11 +1039,11 @@
                       <line x1="12" x2="12" y1="17" y2="21" />
                     </svg>
                   </div>
-                  <span class="bento-tag">ANDROID + WINDOWS DESKTOP</span>
+                  <span class="bento-tag">ANDROID + WINDOWS · LIGHT &amp; DARK</span>
                 </div>
-                <h3 class="bento-title">9. نظام متكامل على Android وWindows مع مزامنة Drive & Sheets</h3>
+                <h3 class="bento-title">9. وضع ليلي ونهاري كامل مع مزامنة Android وWindows</h3>
                 <p class="bento-desc">
-                  شريط جانبي RTL لسطح المكتب باختصارات F1–F11 وCtrl+S/P وطباعة حرارية وA5/A4، ومزامنة Google Sheets وتشفير النسخ الاحتياطي داخل appDataFolder.
+                  دعم متكامل للوضع الليلي والنهاري (Light &amp; Dark Mode) بدون أي تعارض بصري، اختصارات F1–F12، طباعة حرارية وA4/A5، ومزامنة Google Drive &amp; Sheets أوفلاين أولاً.
                 </p>
               </div>
               <div class="bento-thumb">
@@ -841,7 +1060,7 @@
       <!-- ============================================================
            DUAL PLATFORM POWER & COMMUNITY OUTAGE CONTINUITY
            ============================================================ -->
-      <section class="section section-soft" id="platforms">
+      <section class="section" id="platforms">
         <div class="container">
           <div class="section-header reveal">
             <span class="section-kicker">MOBILE ANDROID + WINDOWS DESKTOP</span>
@@ -912,38 +1131,37 @@
 
           <div class="dark-stats-grid reveal">
             <div class="dark-stat-card">
-              <div class="dark-stat-num">582</div>
-              <div class="dark-stat-lbl">مصدر مرجعي: DailyMed</div>
+              <div class="dark-stat-num">2,100</div>
+              <div class="dark-stat-lbl">مونوجراف أوفلاين (+600 موثق + 1,500 FDA)</div>
             </div>
             <div class="dark-stat-card">
-              <div class="dark-stat-num">12</div>
-              <div class="dark-stat-lbl">مصدر مرجعي: BNF/SmPC</div>
+              <div class="dark-stat-num">234,584</div>
+              <div class="dark-stat-lbl">تفاعل دوائي DDInter 2.0 (14 مجموعة ATC)</div>
             </div>
             <div class="dark-stat-card">
-              <div class="dark-stat-num">401 / 368</div>
-              <div class="dark-stat-lbl">بالغين / أطفال منفصلة</div>
+              <div class="dark-stat-num">186 / 538</div>
+              <div class="dark-stat-lbl">دواء MHRA (▼) / قائمة WHO eEML</div>
             </div>
             <div class="dark-stat-card">
-              <div class="dark-stat-num">171</div>
-              <div class="dark-stat-lbl">حديثي الولادة Neonatal</div>
+              <div class="dark-stat-num">15 + 7</div>
+              <div class="dark-stat-lbl">قالب فاتورة حراري + A4/A5</div>
             </div>
             <div class="dark-stat-card">
-              <div class="dark-stat-num">515</div>
-              <div class="dark-stat-lbl">بروتوكول تعديل الكلى</div>
+              <div class="dark-stat-num">11 × 21</div>
+              <div class="dark-stat-lbl">مقاس × تصميم لملصقات الباركود</div>
             </div>
             <div class="dark-stat-card">
-              <div class="dark-stat-num">128</div>
-              <div class="dark-stat-lbl">بروتوكول IV Prep</div>
+              <div class="dark-stat-num">96 / 66</div>
+              <div class="dark-stat-lbl">تقرير تحليلي / سؤال ذكي فوري</div>
             </div>
           </div>
 
           <div class="dark-pillars-grid reveal">
             <article class="dark-pillar-card">
-              <span class="dark-pillar-code">01 // ZERO HALLUCINATION RAG</span>
-              <h3>توثيق openFDA وNCBI PubMed</h3>
+              <span class="dark-pillar-code">01 // ZERO HALLUCINATION RAG + DDI</span>
+              <h3>توثيق openFDA وPubMed ومحرك DDInter 2.0</h3>
               <p>
-                كل استعلام في <span class="mono">rx-clinical-chat</span> يتحقق من المونوجرافات المدمجة ونشرات
-                openFDA وملخصات NCBI PubMed الحية مع تبديل مجاني تلقائي عبر 3 محركات (Gemini &larr; Groq &larr; Cloudflare).
+                فحص تداخلات دوائية أوفلاين بالكامل يجمع <span class="mono">DDInter 2.0</span> (+234 ألف تفاعل) و<span class="mono">ONC High-Priority</span> و<span class="mono">openFDA</span>، مع بحث حيّ في <span class="mono">NCBI PubMed</span> ومساعد AI إكلينيكي صامد عبر 3 محركات مجانية.
               </p>
             </article>
 
@@ -1046,14 +1264,37 @@
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>ما الفرق بين الـ 600 مونوجراف الموثق والـ 1,500 مرجع من openFDA؟</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                الموسوعة أوفلاين تضم 2,100 مونوجراف إجمالاً: منها +600 مونوجراف إكلينيكي موثق ومُراجَع (بجرعات البالغين والأطفال وحديثي الولادة وتعديلات الكلى والتحضير الوريدي)، إلى جانب 1,500 مرجع رسمي من openFDA مع شارات المراقبة الإضافية MHRA (▼) لـ 186 دواءً وقائمة WHO eEML لـ 538 دواءً وروابط مباشرة للبراندات المصرية.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>هل يمكنني التبديل بين واجهة الكاشير المتقدمة والكلاسيكية دون فقدان بياناتي؟</span>
+                <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                نعم؛ نظام الكاشير وإدارة الصيدلية الموحّد (Pharmacy OS) يضم زر تبديل فوري بضغطة واحدة بين «الواجهة المتقدمة» و«الكاشير الكلاسيكي» فوق نفس قاعدة البيانات المحلية والورديات والفواتير دون أي فقدان.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
                 <span>هل يتم خلط جرعات الكبار مع جرعات الأطفال في الحسابات؟</span>
                 <svg class="icon faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
               <div class="faq-panel">
-                مطلقاً؛ جرعات الأطفال (368 بروتوكول + حاسبة Bedside Schwartz 2009) مفصولة بالكامل عن جرعات الكبار (401
-                بروتوكول + Cockcroft-Gault) في كل شاشات المونوجراف والحاسبات وصانع الروشتة الرقمية.
+                مطلقاً؛ جرعات الأطفال (حاسبة Bedside Schwartz 2009 وبروتوكولات الأطفال) مفصولة بالكامل عن جرعات الكبار (Cockcroft-Gault وبروتوكولات الكبار) في كل شاشات المونوجراف والحاسبات وصانع الروشتة الرقمية.
               </div>
             </div>
 
@@ -1172,7 +1413,7 @@
           <div class="download-option">
             <div>
               <strong>برنامج Windows Desktop (EXE)</strong>
-              <div style="font-size: 12.5px; color: var(--text-muted)">شريط RTL + اختصارات F1-F11 + طباعة حرارية وA5/A4</div>
+              <div style="font-size: 12.5px; color: var(--text-muted)">Pharmacy OS + اختصارات F1-F12 + 15 قالب حراري وA4/A5 + استوديو باركود</div>
             </div>
             <a class="btn btn-primary btn-sm" href="https://wa.me/201213009932?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D9%85%D9%8A%D9%84%20RxEgypt%20Windows%20Desktop" target="_blank" rel="noopener">
               طلب رابط EXE
@@ -1197,7 +1438,7 @@
       <div class="lightbox-card">
         <div class="modal-head">
           <div>
-            <span class="mono" style="font-size: 12px; color: #93c5fd" id="lightboxCounter">صورة 1 من 11</span>
+            <span class="tabular" style="font-size: 12px; color: #93c5fd" id="lightboxCounter">صورة 1 من 11</span>
             <h3 id="lightboxTitle" style="font-size: 18px; font-weight: 800; color: #ffffff"></h3>
           </div>
           <button
@@ -1230,7 +1471,7 @@
 
         <div class="lightbox-foot">
           <span id="lightboxCaption"></span>
-          <span class="mono" style="font-size: 11px">ESC للإغلاق · الأسهم للتبديل</span>
+          <span class="tabular" style="font-size: 11px">ESC للإغلاق · الأسهم للتبديل</span>
         </div>
       </div>
     </div>
@@ -1283,17 +1524,17 @@
 
         // 2. All 11 Real Captured Screenshots (Hero Stage + Bento Lightbox)
         const allShots = [
-          { src: './assets/screenshots/mobile_ai_chat.png', platform: 'android', pill: 'الذكاء الإكلينيكي AI', title: 'مساعد الذكاء الإكلينيكي (rx-clinical-chat)', caption: 'إجابة سريرية فورية بدون هلوسة بوضع «الكل» مع توثيق openFDA وNCBI PubMed.' },
-          { src: './assets/screenshots/mobile_voice_search.png', platform: 'android', pill: 'البحث الصوتي', title: 'البحث الصوتي وتقريب الحروف بالأزرق الطبي', caption: 'ابحث بصوتك ar-EG أو بالكتابة في معظم الأدوية المصرية بالأسعار المحدثة.' },
-          { src: './assets/screenshots/mobile_monograph.png', platform: 'android', pill: 'المونوجرافات DailyMed', title: '+600 مونوجراف إكلينيكي (للاستخدام الإرشادي)', caption: 'مصدر مرجعي: DailyMed (582) وBNF/SmPC (12) مع فصل تام لجرعات البالغين والأطفال وحديثي الولادة.' },
-          { src: './assets/screenshots/mobile_ddi_alert.png', platform: 'android', pill: 'فاحص DDI', title: 'فاحص التداخلات الدوائية (Multi-Drug DDI)', caption: 'رصد التفاعلات الحرجة والمتوسطة فورياً مثل Aspirin + Clopidogrel مع توصية PPI.' },
+          { src: './assets/screenshots/mobile_ai_chat.png', platform: 'android', pill: 'الذكاء الإكلينيكي AI', title: 'مساعد الذكاء الإكلينيكي (أونلاين وأوفلاين)', caption: 'إجابات سريرية مهيكلة مع توثيق openFDA وNCBI PubMed وفصل نية الحمل والرضاعة والكلى أوفلاين.' },
+          { src: './assets/screenshots/mobile_voice_search.png', platform: 'android', pill: 'البحث الصوتي', title: 'البحث الصوتي وتقريب الحروف والمثائل', caption: 'ابحث في معظم الأدوية المصرية مع مثائل وبدائل دقيقة بنفس الشكل الصيدلي ورابط صورة الدواء.' },
+          { src: './assets/screenshots/mobile_monograph.png', platform: 'android', pill: '2,100 مونوجراف v2', title: '2,100 مونوجراف أوفلاين (+600 موثق + 1,500 FDA)', caption: 'تشمل 186 دواء MHRA (▼) و538 دواء WHO eEML مع ربط مباشر بالبراندات المصرية وأسعارها.' },
+          { src: './assets/screenshots/mobile_ddi_alert.png', platform: 'android', pill: 'DDInter 2.0 DDI', title: 'محرك DDInter 2.0 (+234 ألف تفاعل) + ONC + FDA', caption: 'فاحص التفاعلات الدوائية أوفلاين بالكامل عبر 14 مجموعة ATC مع توصيات الأمان الفورية.' },
           { src: './assets/screenshots/mobile_rx_maker.png', platform: 'android', pill: 'روشتة الطبيب', title: 'صانع الروشتة الرقمية للطبيب في 20 ثانية', caption: 'كتابة الروشتة مع التحاليل السريعة وحساب جرعة الطفل بالوزن والسن تلقائياً.' },
-          { src: './assets/screenshots/mobile_calculators.png', platform: 'android', pill: 'حاسبات الأطفال', title: 'منظومة الأطفال وحاسبة Bedside Schwartz 2009', caption: 'حاسبة مستقلة لجرعات الأطفال والكلى بمراحل KDIGO منفصلة عن الكبار.' },
-          { src: './assets/screenshots/mobile_pos.png', platform: 'android', pill: 'كاشير POS', title: 'إدارة الصيدلية والكاشير POS وباركود GS1', caption: 'صرف سريع، تشغيلات FEFO، نواقص، وتقفيل الورديات أوفلاين من الموبايل.' },
-          { src: './assets/screenshots/mobile_roles.png', platform: 'android', pill: 'الأوضاع الـ 3', title: 'اختيار الدور المهني وتخصيص الواجهة', caption: 'واجهات مخصصة للصيدلي المجتمعي والصيدلي الإكلينيكي والطبيب.' },
-          { src: './assets/screenshots/desktop_pharmacy.png', platform: 'windows', pill: 'صيدلية Windows', title: 'نسخة Windows Desktop — الصيدلية والبحث السريع', caption: 'شريط RTL جانبي مع اختصارات F1–F11 وسرعة الكاونتر للكمبيوتر.' },
-          { src: './assets/screenshots/desktop_doctor_rx.png', platform: 'windows', pill: 'روشتة Windows', title: 'نسخة Windows Desktop — صانع الروشتة للطبيب', caption: 'دعم ورق العيادة المطبوع مسبقاً، A5/A4، وحفظ السجل محلياً فقط.' },
-          { src: './assets/screenshots/desktop_ai_monographs.png', platform: 'windows', pill: 'المونوجرافات عريض', title: 'نسخة Windows Desktop — عرض المونوجرافات الشامل', caption: 'استعراض عريض للجرعات الوريدية والتعديل الكلوي ومراجع PubMed.' }
+          { src: './assets/screenshots/mobile_calculators.png', platform: 'android', pill: 'حاسبات الأطفال', title: 'منظومة الأطفال وحاسبة Bedside Schwartz 2009', caption: 'حاسبة مستقلة لجرعات الأطفال والكلى بمراحل KDIGO منفصلة تماماً عن الكبار.' },
+          { src: './assets/screenshots/mobile_pos.png', platform: 'android', pill: 'Pharmacy OS', title: 'الكاشير وإدارة الصيدلية الموحّد (FEFO + باركود)', caption: 'صرف سريع بـ FEFO، جرد الرف بالباركود، تعدد الأسعار، وتقفيل الورديات أوفلاين من الموبايل.' },
+          { src: './assets/screenshots/mobile_roles.png', platform: 'android', pill: 'الأوضاع الـ 3 + Dark', title: 'الأوضاع المهنية الثلاثة + الوضع الليلي والنهاري', caption: 'واجهات مخصصة للصيدلي المجتمعي والإكلينيكي والطبيب مع دعم كامل لـ Light & Dark Mode.' },
+          { src: './assets/screenshots/desktop_pharmacy.png', platform: 'windows', pill: 'Pharmacy OS Desktop', title: 'Windows — نظام الصيدلية الموحّد (واجهتان + F1–F12)', caption: 'الواجهة المتقدمة ⇄ الكاشير الكلاسيكي، استوديو 15 قالب حراري + 7 A4/A5، و96 تقرير تحليلي.' },
+          { src: './assets/screenshots/desktop_doctor_rx.png', platform: 'windows', pill: 'روشتة Windows', title: 'Windows Desktop — صانع الروشتة للطبيب', caption: 'دعم ورق العيادة المطبوع مسبقاً، A5/A4، وحفظ السجل محلياً فقط.' },
+          { src: './assets/screenshots/desktop_ai_monographs.png', platform: 'windows', pill: 'المونوجرافات عريض', title: 'Windows Desktop — موسوعة 2,100 مونوجراف', caption: 'استعراض عريض للجرعات الوريدية والتعديل الكلوي والبراندات المصرية وروابط DailyMed وPubMed.' }
         ];
 
         let activePlatform = 'android';
@@ -1527,31 +1768,31 @@
         // 4b. Demo 2 — Interactive 3-Role Switcher
         const roleData = {
           community: {
-            title: 'وضع الصيدلي المجتمعي الكامل — مجاني 100%',
-            desc: 'شاشة تجمع البحث الصوتي، الكاشير POS بالباركود GS1، وتشغيلات FEFO — مع استمرارية الصرف من الهاتف حتى لو انقطعت الكهرباء أو تعطل الكمبيوتر.',
-            tabs: ['الرئيسية والأدوية', 'المخزون والـ POS', 'الذكاء الإكلينيكي', 'الطلب من المخازن', 'المزيد'],
+            title: 'وضع الصيدلي المجتمعي ونظام Pharmacy OS — مجاني 100%',
+            desc: 'نظام كاشير موحّد بواجهتين (الواجهة المتقدمة ⇄ الكاشير الكلاسيكي)، FEFO، تعدد الأسعار، جرد الرف بالباركود، واستوديوهات الفواتير والباركود.',
+            tabs: ['معظم الأدوية والبحث', 'الكاشير (Pharmacy OS)', 'الذكاء الإكلينيكي', 'المخزون والجرد', 'المزيد'],
             benefits: [
-              'اصرف فوراً من هاتفك المحمول لو انقطعت الكهرباء أو تعطل الكمبيوتر دون أي توقف.',
-              'بيانات الصيدلية مربوطة بإيميلك الشخصي بين التليفون والكمبيوتر ولا يطلع عليها غيرك (RLS).',
-              'مساعد ذكاء إكلينيكي مجاني مع كاشير POS وتنبيهات التداخلات والبديل المصري الأرخص.'
+              '15 قالب فاتورة حراري (منها قالب صيدلية) + 7 قوالب A4/A5 + 11 مقاس × 21 تصميم باركود.',
+              '96 تقرير تحليلي (17 للصيدلية والصلاحية) + 66 سؤال ذكي فوري في «افهم صيدليتك» + سجل Undo.',
+              'استمرارية الصرف أوفلاين من الموبايل أو الكمبيوتر مع عزل Row Level Security وحماية منتهي الصلاحية.'
             ],
-            proof: 'إثبات الأمان والاستمرارية: بيانات صيدليتك مربوطة بإيميلك فقط وتعمل أوفلاين عند انقطاع الكهرباء أو النت.',
+            proof: 'إثبات الأمان والاستمرارية: بيانات صيدليتك مربوطة بإيميلك فقط وتعمل أوفلاين مع واجهتي الكاشير دون فقدان أي معاملة.',
             img: './assets/screenshots/mobile_pos.png',
-            caption: 'شاشة الصيدلي المجتمعي — الكاشير POS والباركود وفواتير الصرف',
+            caption: 'شاشة الصيدلي المجتمعي — نظام Pharmacy OS والباركود وفواتير الصرف',
             lb: 6
           },
           clinical: {
             title: 'وضع الصيدلي الإكلينيكي والمستشفيات — مجاني 100%',
-            desc: 'مرجع سريري نقي خالٍ من فوضى المبيعات والكاشير، يركز على +600 مونوجراف بمصادر DailyMed وBNF/SmPC (للاستخدام الإرشادي)، تعديل الكلى، والتحضير الوريدي IV.',
-            tabs: ['المونوجراف والأدوية', 'التفاعلات والجرعات', 'الذكاء الإكلينيكي', 'الحاسبات والـ IV', 'المزيد'],
+            desc: 'مرجع سريري نقي يضم 2,100 مونوجراف أوفلاين (+600 موثق + 1,500 openFDA) ومحرك DDInter 2.0 (+234 ألف تفاعل عبر 14 مجموعة ATC) + ONC + openFDA.',
+            tabs: ['2,100 مونوجراف أوفلاين', 'محرك DDInter 2.0', 'الذكاء الإكلينيكي', 'الحاسبات والـ IV', 'المزيد'],
             benefits: [
-              'فصل دائم لجرعات الكبار عن الأطفال وحديثي الولادة مع Bedside Schwartz وCockcroft-Gault.',
-              '515 بروتوكول تعديل كلى + 128 تحضير وحقن وريدي IV Prep + مصفوفة Y-Site.',
-              'مساعد ذكاء إكلينيكي إرشادي يعرض روابط openFDA وأبحاث NCBI PubMed.'
+              '186 دواء بشارة المراقبة الإضافية MHRA (▼) + 538 دواء WHO eEML مربوطين بالبراندات المصرية وأسعارها.',
+              'فصل دائم لجرعات الكبار عن الأطفال وحديثي الولادة مع Bedside Schwartz وCockcroft-Gault وتحضيرات IV Prep.',
+              'مساعد ذكاء إكلينيكي يعمل أونلاين وأوفلاين ببطاقات مهيكلة وروابط DailyMed وopenFDA وNCBI PubMed.'
             ],
-            proof: 'إثبات العزل الإكلينيكي: +600 مونوجراف إرشادي (582 مصدر DailyMed و12 مصدر BNF/SmPC) متاحة أوفلاين بالكامل.',
+            proof: 'إثبات التوثيق الإكلينيكي: +600 مونوجراف موثق + 1,500 openFDA + +234 ألف تفاعل DDInter 2.0 متاحة أوفلاين بالكامل.',
             img: './assets/screenshots/mobile_monograph.png',
-            caption: 'شاشة الصيدلي الإكلينيكي — +600 مونوجراف إرشادي (DailyMed / BNF/SmPC) وتعديلات الكلى',
+            caption: 'شاشة الصيدلي الإكلينيكي — موسوعة 2,100 مونوجراف أوفلاين (Verified Core + openFDA)',
             lb: 2
           },
           doctor: {

@@ -8,8 +8,8 @@
 
 :root {
   --bg: #ffffff;
-  --bg-soft: #f8fafc;
-  --bg-muted: #f1f5f9;
+  --bg-soft: #f2f5f9;
+  --bg-muted: #e8eef6;
   --surface: #ffffff;
   --dark-bg: #0f172a;
   --dark-card: #1e293b;
@@ -21,13 +21,13 @@
   --primary-hover: #094fa8;
   --primary-soft: #eff6ff;
   --emerald: #0f766e;
-  --emerald-soft: #f0fdf4;
+  --emerald-soft: #f0fdfa;
   --emerald-border: rgba(15, 118, 110, 0.3);
   --danger: #dc2626;
   --danger-soft: #fef2f2;
   --amber: #b45309;
   --amber-soft: #fffbeb;
-  --border: #cbd5e1;
+  --border: #d9e2ec;
   --border-subtle: #e2e8f0;
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-sm: 0 6px 18px -6px rgba(15, 23, 42, 0.08);
@@ -37,8 +37,8 @@
   --radius-md: 16px;
   --radius-lg: 22px;
   --radius-xl: 28px;
-  --font-heading: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
-  --font-body: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Cairo', 'Tajawal', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-body: 'Tajawal', 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   --container: 1200px;
 }
@@ -105,6 +105,10 @@ p {
 
 .mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
   font-variant-numeric: tabular-nums;
 }
 
@@ -575,7 +579,7 @@ p {
 
 .hero-metrics-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   padding-top: 8px;
 }
@@ -584,14 +588,15 @@ p {
   background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
+  padding: 12px 12px;
   min-width: 0;
 }
 
 .hero-metric-val {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 900;
   color: var(--primary);
   line-height: 1.2;
 }
@@ -1932,6 +1937,133 @@ mark.hl-char {
 }
 
 /* ============================================================
+   8.5 PHARMACY OS UNIFIED WORKSPACE SHOWCASE
+   ============================================================ */
+.pos-os-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pos-os-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pos-os-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.pos-os-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pos-os-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  border: 1.5px solid rgba(11, 99, 206, 0.2);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pos-os-icon.is-emerald {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+}
+
+.pos-os-tag {
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border);
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.pos-os-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.pos-os-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.pos-os-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pos-os-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pos-os-list li .icon {
+  color: var(--emerald);
+  margin-top: 3px;
+}
+
+.pos-os-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  justify-content: center;
+}
+
+.pos-os-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.pos-os-pill .icon {
+  color: var(--primary);
+}
+
+/* ============================================================
    9. PRIVACY.HTML & TERMS.HTML COMPATIBILITY CLASSES
    ============================================================ */
 .doc-wrap {
@@ -2015,6 +2147,14 @@ mark.hl-char {
     grid-template-columns: 1fr;
   }
 
+  .hero-metrics-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pos-os-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .sim-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2082,7 +2222,8 @@ mark.hl-char {
     width: 100%;
   }
 
-  .bento-grid {
+  .bento-grid,
+  .pos-os-grid {
     grid-template-columns: 1fr;
   }
 
